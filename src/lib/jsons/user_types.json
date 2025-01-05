@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "ADMIN"
+  },
+  {
+    "id": 2,
+    "name": "PATIENT"
+  },
+  {
+    "id": 3,
+    "name": "DOCTOR"
+  },
+  {
+    "id": 4,
+    "name": "RECEPTION"
+  }
+]
