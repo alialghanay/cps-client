@@ -27,7 +27,11 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
             className="absolute left-3 top-1/2 transform -translate-y-1/2"
             onClick={togglePasswordVisibility}
           >
-            {isPasswordVisible ? <EyeClosed size={20} /> : <Eye size={20} />}
+            {isPasswordVisible ? (
+              <EyeClosed className="text-muted-foreground" size={20} />
+            ) : (
+              <Eye className="text-muted-foreground" size={20} />
+            )}
           </button>
         )}
       </div>

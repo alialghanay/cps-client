@@ -1,0 +1,31 @@
+[
+  { "value": "hospital", "label": "Hospital - مستشفى" },
+  { "value": "clinic", "label": "Clinic - عيادة" },
+  { "value": "laboratory", "label": "Laboratory - مختبر" },
+  { "value": "diagnostic_center", "label": "Diagnostic Center - مركز التشخيص" },
+  { "value": "pharmacy", "label": "Pharmacy - صيدلية" },
+  { "value": "nursing_home", "label": "Nursing Home - دار رعاية المسنين" },
+  {
+    "value": "rehabilitation_center",
+    "label": "Rehabilitation Center - مركز إعادة التأهيل"
+  },
+  {
+    "value": "healthcare_center",
+    "label": "Healthcare Center - مركز الرعاية الصحية"
+  },
+  { "value": "urgent_care", "label": "Urgent Care - الرعاية العاجلة" },
+  {
+    "value": "specialized_hospital",
+    "label": "Specialized Hospital - مستشفى متخصص"
+  },
+  {
+    "value": "mental_health_facility",
+    "label": "Mental Health Facility - مركز الصحة النفسية"
+  },
+  { "value": "surgical_center", "label": "Surgical Center - مركز جراحة" },
+  { "value": "imaging_center", "label": "Imaging Center - مركز التصوير" },
+  { "value": "blood_bank", "label": "Blood Bank - بنك الدم" },
+  { "value": "dialysis_center", "label": "Dialysis Center - مركز غسيل الكلى" },
+  { "value": "medical_office", "label": "Medical Office - مكتب طبي" },
+  { "value": "other", "label": "Other - أخرى" }
+]

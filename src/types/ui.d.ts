@@ -19,26 +19,38 @@ declare module "ui" {
     icon: ForwardRefExoticComponent<T>;
   };
 
+  type Column<T> = { header: string; accessor: keyof T | string };
+
   interface ISides {
     sides: Array<side | sideSubMenu>;
   }
 
   // table
   interface IBodyProps<T> {
-    columns: { header: string; accessor: keyof T | string }[];
+    columns: Column<T>[];
     renderCell?: (item: T, column: string) => React.ReactNode;
     data: T[];
+    events?: ITableEvents<T>;
   }
 
   interface IHeaderProps {
-    columns: { header: string; accessor: keyof T | string }[];
+    columns: Column<T>[];
+    events?: ITableEvents<T>;
+  }
+
+  interface ITableEvents<T> {
+    onView?: (item: T) => void;
+    onEdit?: (item: T) => void;
+    onDelete?: (item: T) => void;
   }
 
   interface ITableProps<T> {
-    columns: { header: string; accessor: keyof T | string }[];
+    columns: Column<T>[];
     renderCell?: (item: T, column: string) => React.ReactNode;
     data: T[];
+    events?: ITableEvents<T>;
     caption?: string;
+    pagination?: IPaginationProps;
   }
 
   interface IPaginationProps {

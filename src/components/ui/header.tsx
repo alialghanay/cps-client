@@ -6,8 +6,8 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useSession } from "next-auth/react";
 import SearchBar from "./searchbar";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux-hooks";
-import { setSearch } from "@/lib/features/ui/slice";
-import { UserCircle } from "lucide-react";
+import { setSearch, openDialog } from "@/lib/features/ui/slice";
+import { User } from "lucide-react";
 
 const Header = () => {
   const dispatch = useAppDispatch();
@@ -15,18 +15,21 @@ const Header = () => {
   const isMobile = useIsMobile();
   const { data } = useSession();
   const user = data?.user;
-  console.log(user);
 
   const handleSearch = (text: string) => {
     dispatch(setSearch(text));
   };
+
+  const handleOnClick = () => {
+    dispatch(openDialog());
+  };
   if (isMobile)
     return (
       <header className="flex flex-col items-center jsutify-center gap-4">
-        <div className="flex items-center justify-between p-4 bg-primary w-full">
+        <div className="flex items-center justify-between gap-8 p-4 bg-gradient shadow-lg rounded-md m-1">
           <SidebarTrigger
-            variant={"default"}
-            className="border"
+            variant={"ghost"}
+            className="border shadow-sm"
             iconSize={24}
           />
           <div className="flex items-center gap-4">
@@ -41,20 +44,22 @@ const Header = () => {
             text={search || ""}
             placeholder="االبحث"
             setText={handleSearch}
+            onClick={handleOnClick}
           />
         </div>
       </header>
     );
   return (
-    <header className="flex items-center justify-between p-4 border-b-2 border-primary">
+    <header className="flex items-center justify-between p-4 border-b-2 shadow-lg border-primary">
       <SearchBar
         text={search || ""}
         placeholder="االبحث"
         setText={handleSearch}
+        onClick={handleOnClick}
       />
-      <div className="flex items-center gap-4">
-        {user && user.name}
-        <UserCircle size={24} />
+      <div className="flex items-center gap-4 text-primary">
+        مرحباً, {user && user.name}
+        <User size={24} />
       </div>
     </header>
   );

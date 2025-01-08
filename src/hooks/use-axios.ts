@@ -5,7 +5,7 @@ interface AxiosOptionsProps {
   auth?: boolean;
   formData?: boolean;
   baseURL?: string;
-  token?: string | undefined;
+  token?: string;
 }
 
 const useAxios = (
@@ -15,7 +15,6 @@ const useAxios = (
     baseURL: url,
   }
 ) => {
-  console.log(url);
   let headers: any = { "Content-Type": "application/json" };
   if (options.auth && options.token) {
     headers["Authorization"] = `Bearer ${options.token}`;

@@ -6,7 +6,10 @@ const PUBLIC_PATHS = ["/auth/reset-password", "/connection-error"];
 export default function middleware(req: any) {
   const { pathname } = req.nextUrl;
 
-  if (PUBLIC_PATHS.includes(pathname)) {
+  // Regular expression to match common image extensions
+  const imagePattern = /\.(jpg|jpeg|png|gif|bmp|svg)$/i;
+
+  if (PUBLIC_PATHS.includes(pathname) || imagePattern.test(pathname)) {
     return NextResponse.next();
   }
 
@@ -19,5 +22,5 @@ export default function middleware(req: any) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|public/).*)"],
 };

@@ -8,30 +8,30 @@ import { ButtonProps, buttonVariants } from "@/components/ui/button";
 const Pagination = ({
   className,
   totalPages = 10,
+  page,
+  onPageChange,
   ...props
-}: { totalPages: number } & React.ComponentProps<"nav">) => {
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
+}: {
+  totalPages: number;
+  page: number;
+  onPageChange: (page: number) => void;
+} & React.ComponentProps<"nav">) => {
   const renderPageNumbers = () => {
     const pages = [];
 
     for (let i = 1; i <= totalPages; i++) {
-      if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+      if (i === 1 || i === totalPages || Math.abs(i - page) <= 1) {
         pages.push(
           <PaginationItem key={i}>
             <PaginationLink
-              isActive={currentPage === i}
-              onClick={() => handlePageChange(i)}
+              isActive={page === i}
+              onClick={() => onPageChange(i)}
             >
               {i}
             </PaginationLink>
           </PaginationItem>
         );
-      } else if (i === currentPage - 2 || i === currentPage + 2) {
+      } else if (i === page - 2 || i === page + 2) {
         pages.push(
           <PaginationItem key={`ellipsis-${i}`}>
             <PaginationEllipsis />
@@ -53,8 +53,8 @@ const Pagination = ({
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
-            disabled={currentPage === 1}
+            onClick={() => onPageChange(Math.max(1, page - 1))}
+            disabled={page === 1}
           />
         </PaginationItem>
 
@@ -62,10 +62,8 @@ const Pagination = ({
 
         <PaginationItem>
           <PaginationNext
-            onClick={() =>
-              handlePageChange(Math.min(totalPages, currentPage + 1))
-            }
-            disabled={currentPage === totalPages}
+            onClick={() => onPageChange(Math.min(totalPages, page + 1))}
+            disabled={page === totalPages}
           />
         </PaginationItem>
       </PaginationContent>
@@ -79,7 +77,7 @@ const PaginationContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ul
     ref={ref}
-    className={cn("flex flex-row items-center gap-2", className)}
+    className={cn("flex flex-row items-center gap-2 py-4", className)}
     {...props}
   />
 ));
@@ -113,7 +111,7 @@ const PaginationLink = ({
         variant: isActive ? "default" : "ghost",
         size,
       }),
-      "h-9 w-9 flex items-center justify-center rounded-full text-sm font-medium",
+      "h-9 w-9 flex items-center justify-center rounded-full shadow text-sm font-medium",
       isActive
         ? "bg-primary text-white"
         : "bg-gray-100 text-primary hover:bg-gray-200",
@@ -134,7 +132,7 @@ const PaginationPrevious = ({
   <button
     aria-label="Go to previous page"
     className={cn(
-      "h-9 w-9 flex items-center justify-center rounded-full text-primary hover:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none",
+      "h-9 w-9 flex items-center justify-center rounded-full shadow text-primary hover:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none",
       className
     )}
     onClick={onClick}
@@ -155,7 +153,7 @@ const PaginationNext = ({
   <button
     aria-label="Go to next page"
     className={cn(
-      "h-9 w-9 flex items-center justify-center rounded-full text-primary hover:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none",
+      "h-9 w-9 flex items-center justify-center rounded-full shadow text-primary hover:bg-gray-200 disabled:opacity-50 disabled:pointer-events-none",
       className
     )}
     onClick={onClick}

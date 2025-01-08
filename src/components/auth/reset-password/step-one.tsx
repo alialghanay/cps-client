@@ -39,7 +39,7 @@ const formSchema = z.object({
   email: z.string().email({
     message: "يجب أن يكون البريد الإلكتروني صالحًا.",
   }),
-  user_type: z.enum(["admin", "doctor", "patient", "reception", ""]),
+  userType: z.enum(["admin", "doctor", "patient", "reception", ""]),
 });
 
 const StepOne = () => {
@@ -49,19 +49,19 @@ const StepOne = () => {
     defaultValues: {
       username: "",
       email: "",
-      user_type: "",
+      userType: "",
     },
   });
 
   // 2. Define a submit handler.
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (values.user_type === "") return;
+    if (values.userType === "") return;
     await dispatch(
       ForgetPassword({
         step: 1,
         email: values.email,
         username: values.username,
-        user_type: values.user_type,
+        userType: values.userType,
       })
     );
   };
@@ -115,7 +115,7 @@ const StepOne = () => {
           />
           <FormField
             control={form.control}
-            name="user_type"
+            name="userType"
             render={({ field }) => (
               <FormItem className="flex flex-col justify-center items-center">
                 <FormLabel className="text-primary">

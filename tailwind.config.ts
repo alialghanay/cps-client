@@ -67,8 +67,7 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       backgroundImage: {
-        gradient:
-          "linear-gradient(to bottom, #ffffff 0%, #a6c4e0 70%, #79a6d0 80%, #0056a6 100%)",
+        gradient: "linear-gradient(to top, #0f8bff 0%, #0056a6 100%)",
         image: "url(/background.png)",
         imageSm: "url(/background-sm.png)",
         imageLg: "url(/background-lg.png)",

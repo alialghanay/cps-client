@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: to bottom, #ffffff 0%, #a6c4e0 63%, #79a6d0 77%, #0056a6 100%;
+    --background: to bottom, #ffffff 0%, #a6c4e0 10%, #79a6d0 19%, #0056a6 100%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 3.9%;
@@ -80,6 +80,6 @@
     @apply border-border;
   }
   body {
-    @apply bg-gradient text-foreground;
+    @apply bg-white text-foreground;
   }
 }

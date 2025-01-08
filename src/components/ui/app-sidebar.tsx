@@ -15,7 +15,7 @@ import {
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import sides from "@/lib/jsons/sidebar";
-import { side, sideSubMenu } from "state";
+import { side, sideSubMenu } from "ui";
 import {
   Collapsible,
   CollapsibleContent,
@@ -39,7 +39,7 @@ export function AppSidebar() {
         <></>
       ) : (
         <SidebarHeader>
-          <div className="flex items-center justify-around mt-4">
+          <div className="flex items-center justify-around mt-8">
             <Image alt="logo" src="/logo.png" width={50} height={50} />
             <h2 className="text-base">نظام علم الامراض - CPS</h2>
           </div>

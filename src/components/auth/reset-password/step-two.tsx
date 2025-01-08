@@ -49,14 +49,14 @@ const StepTwo = () => {
       forgetPassword.requestData.step !== 2
     )
       return;
-    const { email, username, user_type } = forgetPassword.requestData;
+    const { email, username, userType } = forgetPassword.requestData;
     await dispatch(
       ForgetPassword({
         step: 2,
         email,
         username,
-        user_type,
-        otp_code: values.otp,
+        userType,
+        otpCode: values.otp,
       })
     );
   };

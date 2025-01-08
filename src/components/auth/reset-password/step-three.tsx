@@ -16,19 +16,24 @@ import { ForgetPassword } from "@/lib/features/user/action";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
+import validatePassword from "@/hooks/validate-password";
 
 const formSchema = z
   .object({
-    new_password: z.string().min(8, {
-      message: "يجب أن تكون كلمة المرور على الأقل 8 أحرف.",
-    }),
-    repeat_password: z.string().min(8, {
+    newPassword: z
+      .string()
+      .min(8, "كلمة المرور يجب أن لا تقل عن 8 أحرف")
+      .max(16, "كلمة المرور يجب أن لا تزيد عن 16 حرف")
+      .refine(validatePassword, {
+        message: "يجب أن تحتوي كلمة المرور على حرف كبير ورقم ورمز خاص.",
+      }),
+    repeatPassword: z.string().min(8, {
       message: "يجب أن تكون كلمة المرور على الأقل 8 أحرف.",
     }),
   })
-  .refine((data) => data.repeat_password === data.new_password, {
+  .refine((data) => data.repeatPassword === data.newPassword, {
     message: "كلمتا المرور غير متطابقتين.",
-    path: ["repeat_password"],
+    path: ["repeatPassword"],
   });
 
 const StepThree = () => {
@@ -38,8 +43,8 @@ const StepThree = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      new_password: "",
-      repeat_password: "",
+      newPassword: "",
+      repeatPassword: "",
     },
   });
 
@@ -56,8 +61,8 @@ const StepThree = () => {
       ForgetPassword({
         step: 3,
         token,
-        new_password: values.new_password,
-        repeat_password: values.repeat_password,
+        newPassword: values.newPassword,
+        repeatPassword: values.repeatPassword,
       })
     ).then(() => {
       router.push("/auth/login/");
@@ -73,7 +78,7 @@ const StepThree = () => {
         >
           <FormField
             control={form.control}
-            name="new_password"
+            name="newPassword"
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-primary font-bold">
@@ -88,7 +93,7 @@ const StepThree = () => {
           />
           <FormField
             control={form.control}
-            name="repeat_password"
+            name="repeatPassword"
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-primary font-bold">
