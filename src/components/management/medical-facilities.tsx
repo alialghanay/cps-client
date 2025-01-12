@@ -14,6 +14,7 @@ import DialogUi from "../ui/general-dialog/dialog";
 import { closeDialog } from "@/lib/features/ui/slice";
 import AddMed from "./medical-facilities/add-medical-facilities";
 import EditMed from "./medical-facilities/edit-medical-facilities copy";
+import WarningDialog from "../ui/general-dialog/warning-dialog";
 const MedicalFacilitiesUi = () => {
   const { data } = useSession();
   const { medcalFacilities } = useAppSelector((state) => state.management);
@@ -22,6 +23,7 @@ const MedicalFacilitiesUi = () => {
   const [page, setPage] = useState<number>();
   const [editOpen, setEditOpen] = useState<boolean>(false);
   const [editData, setEditData] = useState<GetMedicalFacility>();
+  const [openDelete, setOpenDelete] = useState(false);
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;
@@ -65,11 +67,8 @@ const MedicalFacilitiesUi = () => {
           }}
           events={{
             onDelete(item) {
-              dispatch(
-                DeleteMedicalFacility({ token: data?.user.access, id: item.id })
-              ).then(() => {
-                dispatch(GetMedicalFacilities({ token: data?.user.access }));
-              });
+              setEditData(item);
+              setOpenDelete(true);
             },
             onEdit(item) {
               setEditData(item);
@@ -105,6 +104,19 @@ const MedicalFacilitiesUi = () => {
           />
         </DialogUi>
       )}
+      <WarningDialog
+        open={openDelete}
+        onOpenChange={setOpenDelete}
+        processDescription={"حذف المرفق الطبي" + " " + editData?.name}
+        item={editData}
+        onSubmit={(item) => {
+          dispatch(
+            DeleteMedicalFacility({ token: data?.user.access, id: item.id })
+          ).then(() => {
+            dispatch(GetMedicalFacilities({ token: data?.user.access }));
+          });
+        }}
+      />
     </div>
   );
 };

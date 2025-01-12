@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Histology",
+    "value": "histology"
+  },
+  {
+    "label": "Second Opinion",
+    "value": "second_openion"
+  },
+  {
+    "label": "Genetic",
+    "value": "genetic"
+  },
+  {
+    "label": "Cytology",
+    "value": "cytology"
+  },
+  {
+    "label": "Immunohistochemistry",
+    "value": "immunohistochemistry"
+  },
+  {
+    "label": "Revision",
+    "value": "revision"
+  }
+]

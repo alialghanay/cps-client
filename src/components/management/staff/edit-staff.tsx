@@ -22,36 +22,7 @@ import {
   GetStaff,
 } from "next-auth";
 import nameSpliter from "@/hooks/name-spliter";
-
-const formSchema = z.object({
-  username: z
-    .string({
-      required_error: "يجب أن تدخل اسم المستخدم.",
-      invalid_type_error: "يجب أن يكون اسم المستخدم نصًا.",
-    })
-    .min(3, "يجب أن لا يقل اسم المستخدم عن 3 أحرف")
-    .max(25, "يجب أن لا يزيد اسم المستخدم عن 25 حرف")
-    .regex(
-      /^[a-zA-Z0-9_]+$/,
-      "يجب أن يحتوي اسم المستخدم على أحرف لاتينية وأرقام فقط"
-    ),
-  firstName: z.string({
-    required_error: "يجب أن تدخل الاسم الأول.",
-    invalid_type_error: "يجب أن يكون الاسم الأول نصًا.",
-  }),
-  lastName: z.string({
-    required_error: "يجب أن تدخل الاسم الأخير.",
-    invalid_type_error: "يجب أن يكون الاسم الأخير نصًا.",
-  }),
-  email: z
-    .string({
-      required_error: "يجب أن تدخل البريد الإلكتروني.",
-      invalid_type_error: "يجب أن يكون البريد الإلكتروني نصًا.",
-    })
-    .email({
-      message: "يجب أن يكون البريد الإلكتروني صالحًا.",
-    }),
-});
+import { editFormSchema as formSchema } from "./schemas";
 
 interface EditStaffProps {
   token?: string;

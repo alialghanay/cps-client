@@ -13,6 +13,7 @@ import {
   DeleteReception,
   PutAdmin,
   PutReception,
+  ToggleUserActive,
 } from "./action";
 import { toast } from "sonner";
 
@@ -278,6 +279,23 @@ const userSlice = createSlice({
       state.isLoading = false;
       toast.dismiss();
       const error = "حدث خطأ أثناء تعديل الموظف";
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(ToggleUserActive.pending, (state) => {
+      state.isLoading = true;
+      state.Error = null;
+      toast.loading("جاري تغيير حالة المستخدم");
+    });
+    builder.addCase(ToggleUserActive.fulfilled, (state) => {
+      state.isLoading = false;
+      toast.dismiss();
+      toast.success("تم تغيير حالة المستخدم بنجاح");
+    });
+    builder.addCase(ToggleUserActive.rejected, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      const error = "حدث خطأ أثناء تغيير حالة المستخدم";
       toast.error(error);
       state.Error = error;
     });

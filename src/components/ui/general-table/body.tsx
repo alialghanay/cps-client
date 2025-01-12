@@ -2,6 +2,7 @@ import { TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { IBodyProps } from "ui";
 import { Button } from "../button";
 import { Eye, Pencil, Trash } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 
 const Body = <T,>({ columns, data, renderCell, events }: IBodyProps<T>) => {
   return (

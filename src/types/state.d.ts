@@ -1,6 +1,16 @@
 declare module "state" {
+  import { INames } from "ui";
   import { ForgetPassword, GetDoctor, GetStaff } from "next-auth";
-  import { GetMedicalFacility } from "management";
+  import {
+    GetDepartment,
+    GetMedicalFacility,
+    GetCity,
+    GetNationality,
+    GetCytology,
+    GetSubOrgan,
+    GetTumor,
+  } from "management";
+  import { GetFileDiagnoses, GetFileReception, GetFileReport } from "file";
   type DjangoError = {
     [field: string]: string[];
     nonFieldErrors?: string[];
@@ -33,6 +43,23 @@ declare module "state" {
 
   interface ManagementState extends State {
     medcalFacilities: DjangoPaginated<GetMedicalFacility> | null;
+    medcalFacilityNames: INames[];
+    departmentsNames: INames[];
+    sampleSource: INames[];
+    departments: DjangoPaginated<GetDepartment> | null;
+    cities: GetCity[] | null;
+    nationalities: GetNationality[] | null;
+    cytologies: DjangoPaginated<GetCytology> | null;
+    subOrgans: DjangoPaginated<GetSubOrgan> | null;
+    tumors: DjangoPaginated<GetTumor> | null;
+  }
+
+  interface FileState extends State {
+    reports: DjangoPaginated<GetFileReport> | null;
+    receptionFiles: DjangoPaginated<GetFileReception> | null;
+    receptionFile: GetFileReception | null;
+    diagnosesFiles: DjangoPaginated<GetFileDiagnoses> | null;
+    postReceptionResponse: PostFileResponse | null;
   }
 
   interface UiState {

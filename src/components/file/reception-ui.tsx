@@ -1,7 +1,114 @@
+"use client";
+import { useAppDispatch, useAppSelector } from "@/hooks/redux-hooks";
+import CPSTable from "../ui/general-table/table";
+import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
+import { Column } from "ui";
+import { GetFileReception as IGetFileReception } from "file";
+import {
+  GetFileReception,
+  GetFileReceptionByid,
+} from "@/lib/features/file/action";
+import fileStatus from "@/lib/jsons/file-status.json";
+import { useRouter } from "next/navigation";
+
 const ReceptionUi = () => {
+  const { data } = useSession();
+  const { receptionFiles } = useAppSelector((state) => state.file);
+  const { isDialogOpen, search } = useAppSelector((state) => state.ui);
+  const dispatch = useAppDispatch();
+  const [page, setPage] = useState<number>();
+  const router = useRouter();
+
+  useEffect(() => {
+    const token = data?.user?.access;
+    if (!token) return;
+    dispatch(GetFileReception({ token, name: search, page }));
+  }, [dispatch, data, search, page, isDialogOpen]);
+
+  interface IColumn extends IGetFileReception {
+    birthDate?: string;
+    sampleDetails?: string;
+  }
+
+  const columns: Column<IColumn>[] = [
+    { header: "رقم الملف", accessor: "fileNo" },
+    { header: "اسم المريض", accessor: "patient" },
+    { header: "تاريخ الميلاد", accessor: "birthDate" }, // New Column
+    { header: "المرفق الطبي", accessor: "clinicData" },
+    { header: "عدد العينات", accessor: "sample" },
+    { header: "تفاصيل العينات", accessor: "sampleDetails" }, // New Column
+    { header: "الحالة", accessor: "status" },
+  ];
+
+  type IGetFileReceptioKeys = keyof IColumn;
+  useEffect(() => {
+    if (isDialogOpen) {
+      router.push("/reception/add/");
+    }
+  }, [isDialogOpen, router]);
   return (
-    <div>
-      <h1>Reception</h1>
+    <div className="flex flex-col gap-4 mt-8">
+      <h1 className="text-primary text-2xl font-bold my-4 lg:mr-12">
+        جدول المرضي :
+      </h1>
+      {receptionFiles ? (
+        <CPSTable
+          columns={columns}
+          data={receptionFiles.results}
+          pagination={{
+            count: receptionFiles.count,
+            countPerPage: 5,
+            page: page || 1,
+            setPage: (page) => {
+              setPage(page);
+            },
+          }}
+          renderCell={(item, column) => {
+            switch (column as IGetFileReceptioKeys) {
+              case "fileNo":
+                return item.fileNo;
+              case "patient":
+                return item.patient?.fullNameInArabic || item.patient?.name;
+              case "birthDate":
+                return item.patient?.birthDate || "N/A";
+              case "clinicData":
+                return item.clinicData.medicalFacilityName || "N/A";
+              case "sample":
+                return item.sample.length.toString();
+              case "sampleDetails":
+                return (
+                  <div className="">
+                    {item.sample.map((sample, index) => (
+                      <span key={index}>
+                        {sample.sampleType} - {sample.sampleDate}
+                        <br />
+                      </span>
+                    ))}
+                  </div>
+                );
+              case "status":
+                return fileStatus.map((status) =>
+                  status.value === item.status ? status.label : ""
+                );
+              default:
+                return;
+            }
+          }}
+          events={{
+            onEdit(item) {
+              dispatch(
+                GetFileReceptionByid({ token: data?.user.access, id: item.id })
+              ).then((res) => {
+                res.meta.requestStatus === "fulfilled" &&
+                  router.push(`/reception/edit/${item.id}`);
+              });
+            },
+          }}
+        />
+      ) : (
+        <CPSTable columns={columns} data={[]} />
+      )}
     </div>
   );
 };

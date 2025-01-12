@@ -27,5 +27,4 @@ const nameSpliter = (str: string) => {
       };
   }
 };
-
 export default nameSpliter;

@@ -2,7 +2,11 @@
 import { useAppDispatch, useAppSelector } from "@/hooks/redux-hooks";
 import CPSTable from "../ui/general-table/table";
 import { useEffect, useState } from "react";
-import { DeleteDoctor, GetDoctors } from "@/lib/features/user/action";
+import {
+  DeleteDoctor,
+  GetDoctors,
+  ToggleUserActive,
+} from "@/lib/features/user/action";
 import { useSession } from "next-auth/react";
 import { Column } from "ui";
 import { GetDoctor } from "next-auth";
@@ -11,6 +15,8 @@ import { closeDialog } from "@/lib/features/ui/slice";
 import AddDoctor from "./doctors/add-doctors";
 import EditDoctor from "./doctors/edit-doctors";
 import doctorRoles from "@/lib/jsons/doctors-roles.json";
+import WarningDialog from "../ui/general-dialog/warning-dialog";
+import { Switch } from "../ui/switch";
 
 const DoctorsUi = () => {
   const { data } = useSession();
@@ -20,6 +26,8 @@ const DoctorsUi = () => {
   const [page, setPage] = useState<number>();
   const [editOpen, setEditOpen] = useState<boolean>(false);
   const [editData, setEditData] = useState<GetDoctor>();
+  const [openDelete, setOpenDelete] = useState(false);
+  const [isActive, setIsActive] = useState<boolean>(false);
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;
@@ -34,7 +42,7 @@ const DoctorsUi = () => {
     { header: "رقم", accessor: "id" },
     { header: "الاسم", accessor: "name" },
     { header: "التخصص", accessor: "role" },
-    { header: "الحالة", accessor: "isActive" },
+    { header: "حالة الحساب", accessor: "isActive" },
   ];
 
   return (
@@ -54,7 +62,28 @@ const DoctorsUi = () => {
           }}
           renderCell={(item, column) => {
             if (column === "isActive") {
-              return item[column as keyof GetDoctor] ? "فعال" : "غير فعال";
+              return (
+                <div className="flex items-center justify-center gap-2">
+                  <Switch
+                    checked={item[column as keyof GetDoctor] ? true : false}
+                    onCheckedChange={(isActive) => {
+                      dispatch(
+                        ToggleUserActive({
+                          token: data?.user.access,
+                          toggle: {
+                            id: item.id,
+                            isActive: isActive,
+                          },
+                        })
+                      ).then(() => {
+                        dispatch(GetDoctors({ token: data?.user.access }));
+                      });
+                    }}
+                    dir="ltr"
+                  />
+                  {item[column as keyof GetDoctor] ? "فعال" : "غير فعال"}
+                </div>
+              );
             }
             if (column === "role") {
               return doctorRoles.find(
@@ -68,14 +97,10 @@ const DoctorsUi = () => {
               setEditData(item);
               setEditOpen(true);
             },
-            onDelete: (item) =>
-              dispatch(
-                DeleteDoctor({ token: data?.user.access, id: item.id })
-              ).then(() => {
-                dispatch(
-                  GetDoctors({ token: data?.user.access, page, search })
-                );
-              }),
+            onDelete: (item) => {
+              setEditData(item);
+              setOpenDelete(true);
+            },
           }}
         />
       ) : (
@@ -106,6 +131,19 @@ const DoctorsUi = () => {
           />
         </DialogUi>
       )}
+      <WarningDialog
+        open={openDelete}
+        onOpenChange={setOpenDelete}
+        processDescription={"حذف الدكتور " + " " + editData?.name}
+        item={editData}
+        onSubmit={(item) => {
+          dispatch(
+            DeleteDoctor({ token: data?.user.access, id: item.id })
+          ).then(() => {
+            dispatch(GetDoctors({ token: data?.user.access }));
+          });
+        }}
+      />
     </div>
   );
 };

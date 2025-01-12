@@ -2,10 +2,13 @@ import useAxios from "@/hooks/use-axios";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import {
   GetMedicalFacility,
+  GetNationality as IGetNationality,
+  GetCity as IGetCity,
   PostMedicalFacility as IPost,
   PutMedicalFacility as IPut,
 } from "management";
 import { DjangoPaginated } from "state";
+import { INames } from "ui";
 
 export const GetMedicalFacilities = createAsyncThunk(
   "management/GetMedicalFacilities",
@@ -88,6 +91,90 @@ export const PutMedicalFacility = createAsyncThunk(
     try {
       const { data } = await axios.put(route, putreq);
       return data as GetMedicalFacility;
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetNationality = createAsyncThunk(
+  "management/GetNationality",
+  async ({ token }: { token?: string }): Promise<IGetNationality[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/nationality/";
+    try {
+      const { data } = await axios.get(route);
+      return data as IGetNationality[];
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetCity = createAsyncThunk(
+  "management/GetCity",
+  async ({ token }: { token?: string }): Promise<IGetCity[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/city/";
+    try {
+      const { data } = await axios.get(route);
+      return data as IGetCity[];
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetMedicalFacilitiesNames = createAsyncThunk(
+  "management/GetMedicalFacilitiesNames",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/medical-facility-name/";
+    try {
+      const { data } = await axios.get(route);
+      return data as INames[];
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetDepartmentNames = createAsyncThunk(
+  "management/GetDepartmentNames",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/department-name/";
+    try {
+      const { data } = await axios.get(route);
+      return data as INames[];
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetSubOrgansNames = createAsyncThunk(
+  "management/GetSubOrgansNames",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/sub-organ-name/";
+    try {
+      const { data } = await axios.get(route);
+      return data as INames[];
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetCytologyNames = createAsyncThunk(
+  "management/GetCytologyNames",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/cytology-name/";
+    try {
+      const { data } = await axios.get(route);
+      return data as INames[];
     } catch (error) {
       throw error;
     }

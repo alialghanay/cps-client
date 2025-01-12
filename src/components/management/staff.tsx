@@ -7,6 +7,7 @@ import {
   GetStaffs,
   DeleteAdmin,
   DeleteReception,
+  ToggleUserActive,
 } from "@/lib/features/user/action";
 import { Column } from "ui";
 import { GetStaff } from "next-auth";
@@ -14,6 +15,8 @@ import DialogUi from "../ui/general-dialog/dialog";
 import { closeDialog } from "@/lib/features/ui/slice";
 import AddStaff from "./staff/add-staff";
 import EditStaff from "./staff/edit-staff";
+import WarningDialog from "../ui/general-dialog/warning-dialog";
+import { Switch } from "../ui/switch";
 
 const StaffUi = () => {
   const { data } = useSession();
@@ -23,6 +26,7 @@ const StaffUi = () => {
   const [page, setPage] = useState<number>();
   const [openEdit, setOpenEdit] = useState(false);
   const [staff, setStaff] = useState<GetStaff>();
+  const [openDelete, setOpenDelete] = useState(false);
 
   useEffect(() => {
     const token = data?.user?.access;
@@ -58,7 +62,28 @@ const StaffUi = () => {
           }}
           renderCell={(item, column) => {
             if (column === "isActive") {
-              return item[column as keyof GetStaff] ? "فعال" : "غير فعال";
+              return (
+                <div className="flex items-center justify-center gap-2">
+                  <Switch
+                    checked={item[column as keyof GetStaff] ? true : false}
+                    onCheckedChange={(isActive) => {
+                      dispatch(
+                        ToggleUserActive({
+                          token: data?.user.access,
+                          toggle: {
+                            id: item.id,
+                            isActive: isActive,
+                          },
+                        })
+                      ).then(() => {
+                        dispatch(GetStaffs({ token: data?.user.access }));
+                      });
+                    }}
+                    dir="ltr"
+                  />
+                  {item[column as keyof GetStaff] ? "فعال" : "غير فعال"}
+                </div>
+              );
             }
             if (column === "role") {
               return item[column as keyof GetStaff] === "Admin"
@@ -73,15 +98,8 @@ const StaffUi = () => {
               setOpenEdit(true);
             },
             onDelete: (item) => {
-              if (item.role === "Admin") {
-                dispatch(
-                  DeleteAdmin({ token: data?.user.access, id: item.id })
-                ).then(() => dispatch(GetStaffs({ token: data?.user.access })));
-              } else {
-                dispatch(
-                  DeleteReception({ token: data?.user.access, id: item.id })
-                ).then(() => dispatch(GetStaffs({ token: data?.user.access })));
-              }
+              setStaff(item);
+              setOpenDelete(true);
             },
           }}
         />
@@ -113,6 +131,23 @@ const StaffUi = () => {
           />
         </DialogUi>
       )}
+      <WarningDialog
+        open={openDelete}
+        onOpenChange={setOpenDelete}
+        processDescription={"حذف الموظف" + " " + staff?.name}
+        item={staff}
+        onSubmit={(item) => {
+          if (item.role === "Admin") {
+            dispatch(
+              DeleteAdmin({ token: data?.user.access, id: item.id })
+            ).then(() => dispatch(GetStaffs({ token: data?.user.access })));
+          } else {
+            dispatch(
+              DeleteReception({ token: data?.user.access, id: item.id })
+            ).then(() => dispatch(GetStaffs({ token: data?.user.access })));
+          }
+        }}
+      />
     </div>
   );
 };

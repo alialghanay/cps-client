@@ -5,17 +5,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-
-interface IDialogProps {
-  title?: string;
-  description?: string;
-  children?: React.ReactNode;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  footer?: React.ReactNode;
-}
+import { IDialogProps } from "ui";
 
 const DialogUi = ({
   open,

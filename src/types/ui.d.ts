@@ -63,4 +63,26 @@ declare module "ui" {
   interface ItitleProps {
     title: string;
   }
+
+  interface IDialogProps {
+    title?: string;
+    description?: string;
+    children?: React.ReactNode;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    footer?: React.ReactNode;
+  }
+
+  interface IWarningDialogProps<T> {
+    processDescription?: string;
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    onSubmit?: (item: T) => void;
+    item?: T;
+  }
+
+  interface INames {
+    id: number;
+    name: string;
+  }
 }

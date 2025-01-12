@@ -62,6 +62,11 @@ declare module "next-auth" {
     detail: string;
   };
 
+  interface ToggleUserActive {
+    id: number;
+    isActive: boolean;
+  }
+
   // doctor
   type DocotorRole = "sho" | "specialist" | "consultant";
 
@@ -208,5 +213,91 @@ declare module "next-auth" {
     lastName?: string;
     email?: string;
     isActive?: boolean;
+  }
+
+  // patient
+
+  type Gender = "male" | "female";
+  interface GetPatient {
+    id: number;
+    username: string;
+    name: string;
+    fullNameInArabic: string;
+    motherName: string;
+    gender: Gender;
+    birthDate: string;
+    nationality: number;
+    idOrPassport: string;
+    city: number;
+    residence: number;
+    address: string;
+    email: string;
+    phoneNumber: string;
+    isActive: boolean;
+    dateJoined: string;
+  }
+
+  interface PostPatient {
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    fullNameInArabic: string;
+    motherName?: string;
+    gender: Gender;
+    birthDate: string;
+    nationality: number;
+    nationalId?: string;
+    passportNumber?: string;
+    city: number;
+    residence?: number;
+    address?: string;
+    email: string;
+    phoneNumber: string;
+  }
+
+  interface PostPatientResponse extends GetPatient {
+    password: string;
+  }
+
+  interface PutPatient {
+    id: number;
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    fullNameInArabic: string;
+    motherName?: string;
+    gender: Gender;
+    birthDate: string;
+    nationality: number;
+    nationalId?: string;
+    passportNumber?: string;
+    city: number;
+    residence?: number;
+    address?: string;
+    email: string;
+    phoneNumber: string;
+  }
+
+  interface DeletePatient {
+    id: number;
+  }
+
+  interface PatchPatient {
+    id: number;
+    firstName?: string;
+    middleName?: string;
+    lastName?: string;
+    fullNameInArabic?: string;
+    motherName?: string;
+    gender?: Gender;
+    birthDate?: string;
+    nationality?: number;
+    nationalId?: string;
+    passportNumber?: string;
+    city?: number;
+    residence?: number;
+    address?: string;
+    email?: string;
+    phoneNumber?: string;
   }
 }

@@ -36,7 +36,13 @@ const Header = () => {
             <h2 className="text-xl font-bold text-white">
               نظام علم الامراض - CPS
             </h2>
-            <Image alt="logo" src="/logo.png" width={50} height={50} />
+            <Image
+              alt="logo"
+              src="/logo.png"
+              width={50}
+              height={50}
+              style={{ width: "auto", height: "auto" }}
+            />
           </div>
         </div>
         <div>

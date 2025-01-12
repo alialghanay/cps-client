@@ -1,0 +1,14 @@
+[
+  {
+    "label": "في انتظار الفحص",
+    "value": "pending"
+  },
+  {
+    "label": "يحتاج المراجعة",
+    "value": "waiting_approval"
+  },
+  {
+    "label": "جاهز للتحميل",
+    "value": "ready_download"
+  }
+]

@@ -17,6 +17,7 @@ import {
   GetReception,
   PutAdmin as IPutAdmin,
   PutReception as IPutReception,
+  ToggleUserActive as IToggleUserActive,
 } from "next-auth";
 
 import convertToFormDtat from "@/hooks/convert-to-form-data";
@@ -272,6 +273,25 @@ export const PutReception = createAsyncThunk(
         putreq
       );
       return response.data as GetReception;
+    } catch (error: any) {
+      console.log(error);
+      throw error;
+    }
+  }
+);
+
+export const ToggleUserActive = createAsyncThunk(
+  "user/toggleUserActive",
+  async ({
+    toggle,
+    token,
+  }: {
+    token?: string;
+    toggle: IToggleUserActive;
+  }): Promise<void> => {
+    const axios = useAxios({ auth: true, token: token });
+    try {
+      await axios.post(`/auth/user/${toggle.id}/toggle-status/`, toggle);
     } catch (error: any) {
       console.log(error);
       throw error;
