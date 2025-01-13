@@ -1,0 +1,14 @@
+[
+  {
+    "label": "مدير",
+    "value": "admin"
+  },
+  {
+    "label": "مدخل بيانات",
+    "value": "data_entry"
+  },
+  {
+    "label": "موضف استقبال",
+    "value": "reception"
+  }
+]

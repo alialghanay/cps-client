@@ -2,17 +2,14 @@ import { createSlice } from "@reduxjs/toolkit";
 import { UserState } from "state";
 import {
   ForgetPassword,
+  GetEmployees,
+  PostEmployee,
+  PutEmployee,
+  DeleteEmployee,
   GetDoctors,
-  GetStaffs,
   PostDoctor,
   DeleteDoctor,
   PutDoctor,
-  PostAdmin,
-  PostReception,
-  DeleteAdmin,
-  DeleteReception,
-  PutAdmin,
-  PutReception,
   ToggleUserActive,
 } from "./action";
 import { toast } from "sonner";
@@ -21,10 +18,10 @@ const initialState: UserState = {
   isLoading: false,
   Error: null,
   forgetPassword: null,
+  employees: null,
+  employee: null,
   doctors: null,
   doctor: null,
-  staffs: null,
-  staff: null,
 };
 
 const userSlice = createSlice({
@@ -109,20 +106,73 @@ const userSlice = createSlice({
       toast.error(error);
       state.Error = error;
     });
-    builder.addCase(GetStaffs.pending, (state) => {
+    builder.addCase(GetEmployees.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
       toast.loading("جاري جلب الموظفين");
     });
-    builder.addCase(GetStaffs.fulfilled, (state, action) => {
+    builder.addCase(GetEmployees.fulfilled, (state, action) => {
       state.isLoading = false;
       toast.dismiss();
-      state.staffs = action.payload;
+      state.employees = action.payload;
     });
-    builder.addCase(GetStaffs.rejected, (state, action) => {
+    builder.addCase(GetEmployees.rejected, (state, action) => {
       state.isLoading = false;
       toast.dismiss();
       const error = "حدث خطأ أثناء جلب الموظفين";
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(PostEmployee.pending, (state) => {
+      state.isLoading = true;
+      state.Error = null;
+      toast.loading("جاري إضافة الموظف");
+    });
+    builder.addCase(PostEmployee.fulfilled, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      state.employee = action.payload;
+      toast.success("تم إضافة الموظف بنجاح");
+    });
+    builder.addCase(PostEmployee.rejected, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      const error = "حدث خطأ أثناء إضافة الموظف";
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(PutEmployee.pending, (state) => {
+      state.isLoading = true;
+      state.Error = null;
+      toast.loading("جاري تعديل الموظف");
+    });
+    builder.addCase(PutEmployee.fulfilled, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      state.employee = action.payload;
+      toast.success("تم تعديل الموظف بنجاح");
+    });
+    builder.addCase(PutEmployee.rejected, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      const error = "حدث خطأ أثناء تعديل الموظف";
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(DeleteEmployee.pending, (state) => {
+      state.isLoading = true;
+      state.Error = null;
+      toast.loading("جاري حذف الموظف");
+    });
+    builder.addCase(DeleteEmployee.fulfilled, (state) => {
+      state.isLoading = false;
+      toast.dismiss();
+      toast.success("تم حذف الموظف بنجاح");
+    });
+    builder.addCase(DeleteEmployee.rejected, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      const error = "حدث خطأ أثناء حذف الموظف";
       toast.error(error);
       state.Error = error;
     });
@@ -177,108 +227,6 @@ const userSlice = createSlice({
       state.isLoading = false;
       toast.dismiss();
       const error = "حدث خطأ أثناء تعديل الطبيب";
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(PostAdmin.pending, (state) => {
-      state.isLoading = true;
-      state.Error = null;
-      toast.loading("جاري إضافة المسؤول");
-    });
-    builder.addCase(PostAdmin.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم إضافة المسؤول بنجاح");
-    });
-    builder.addCase(PostAdmin.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء إضافة المسؤول";
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(PostReception.pending, (state) => {
-      state.isLoading = true;
-      state.Error = null;
-      toast.loading("جاري إضافة الموظف");
-    });
-    builder.addCase(PostReception.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم إضافة الموظف بنجاح");
-    });
-    builder.addCase(PostReception.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء إضافة الموظف";
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(DeleteAdmin.pending, (state) => {
-      state.isLoading = true;
-      state.Error = null;
-      toast.loading("جاري حذف المسؤول");
-    });
-    builder.addCase(DeleteAdmin.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم حذف المسؤول بنجاح");
-    });
-    builder.addCase(DeleteAdmin.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء حذف المسؤول";
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(DeleteReception.pending, (state) => {
-      state.isLoading = true;
-      state.Error = null;
-      toast.loading("جاري حذف الموظف");
-    });
-    builder.addCase(DeleteReception.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم حذف الموظف بنجاح");
-    });
-    builder.addCase(DeleteReception.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء حذف الموظف";
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(PutAdmin.pending, (state) => {
-      state.isLoading = true;
-      state.Error = null;
-      toast.loading("جاري تعديل المسؤول");
-    });
-    builder.addCase(PutAdmin.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم تعديل المسؤول بنجاح");
-    });
-    builder.addCase(PutAdmin.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء تعديل المسؤول";
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(PutReception.pending, (state) => {
-      state.isLoading = true;
-      state.Error = null;
-      toast.loading("جاري تعديل الموظف");
-    });
-    builder.addCase(PutReception.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم تعديل الموظف بنجاح");
-    });
-    builder.addCase(PutReception.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء تعديل الموظف";
       toast.error(error);
       state.Error = error;
     });

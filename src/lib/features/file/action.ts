@@ -99,7 +99,7 @@ export const PostFileReception = createAsyncThunk(
   }): Promise<PostFileResponse> => {
     const axios = useAxios({ auth: true, token });
     try {
-      const { data } = await axios.post("/file/files/", postreq);
+      const { data } = await axios.post("/file/file-reception/", postreq);
       return data as PostFileResponse;
     } catch (error) {
       throw error;
@@ -118,7 +118,10 @@ export const PutFileReception = createAsyncThunk(
   }): Promise<IGetFileReception> => {
     const axios = useAxios({ auth: true, token });
     try {
-      const { data } = await axios.put(`/file/files/${postreq.id}/`, postreq);
+      const { data } = await axios.put(
+        `/file/file-reception/${postreq.id}/`,
+        postreq
+      );
       return data as IGetFileReception;
     } catch (error) {
       console.log(error);

@@ -13,9 +13,9 @@ import {
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PostAdmin, PostReception } from "@/lib/features/user/action";
+import { PostEmployee } from "@/lib/features/user/action";
 import { useAppDispatch } from "@/hooks/redux-hooks";
-import staffRoles from "@/lib/jsons/staff-roles.json";
+import employeeRoles from "@/lib/jsons/employee-roles.json";
 import {
   Select,
   SelectContent,
@@ -23,11 +23,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  PostAdmin as IPostAdmin,
-  PostReception as IPostReception,
-} from "next-auth";
+import { PostEmployee as IPostEmployee } from "next-auth";
 import { addFormSchema as formSchema } from "./schemas";
+import { EmployeeRole } from "next-auth";
 
 interface AddStaffProps {
   token?: string;
@@ -50,25 +48,15 @@ const AddStaff = ({ setOpened, token }: AddStaffProps) => {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (values.role === "admin") {
-      const admin: IPostAdmin = {
-        username: values.username,
-        password: values.password,
-        firstName: values.firstName,
-        lastName: values.lastName,
-        email: values.email,
-      };
-      await dispatch(PostAdmin({ postreq: admin, token: token }));
-    } else {
-      const reception: IPostReception = {
-        username: values.username,
-        password: values.password,
-        firstName: values.firstName,
-        lastName: values.lastName,
-        email: values.email,
-      };
-      await dispatch(PostReception({ postreq: reception, token: token }));
-    }
+    const postreq: IPostEmployee = {
+      username: values.username,
+      password: values.password,
+      firstName: values.firstName,
+      lastName: values.lastName,
+      email: values.email,
+      role: values.role as EmployeeRole,
+    };
+    await dispatch(PostEmployee({ token, postreq }));
     setOpened(false);
   }
   return (
@@ -203,7 +191,7 @@ const AddStaff = ({ setOpened, token }: AddStaffProps) => {
                     <SelectValue placeholder="الدور" />
                   </SelectTrigger>
                   <SelectContent>
-                    {staffRoles.map((type) => (
+                    {employeeRoles.map((type) => (
                       <SelectItem key={type.value} value={type.value}>
                         {type.label}
                       </SelectItem>

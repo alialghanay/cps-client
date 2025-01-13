@@ -129,6 +129,7 @@ const SampleForm = ({ sampleIndex, token }: SampleProps) => {
               <textarea
                 {...field}
                 className="w-full h-24 p-2 border border-gray-300 rounded-md"
+                dir="ltr"
               />
             </FormControl>
             <FormMessage />

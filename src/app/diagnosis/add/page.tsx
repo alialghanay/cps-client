@@ -1,10 +1,10 @@
-import StaffUi from "@/components/management/staff";
+import AddFile from "@/components/file/reception/add-file";
 import PageContiner from "@/components/ui/page-continer";
 
-export default function Staff() {
+export default function Reception() {
   return (
     <PageContiner>
-      <StaffUi />
+      <AddFile />
     </PageContiner>
   );
 }

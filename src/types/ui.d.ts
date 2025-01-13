@@ -28,7 +28,7 @@ declare module "ui" {
   // table
   interface IBodyProps<T> {
     columns: Column<T>[];
-    renderCell?: (item: T, column: string) => React.ReactNode;
+    renderCell?: (item: T, column: string, index: number) => React.ReactNode;
     data: T[];
     events?: ITableEvents<T>;
   }
@@ -46,7 +46,7 @@ declare module "ui" {
 
   interface ITableProps<T> {
     columns: Column<T>[];
-    renderCell?: (item: T, column: string) => React.ReactNode;
+    renderCell?: (item: T, column: string, index: number) => React.ReactNode;
     data: T[];
     events?: ITableEvents<T>;
     caption?: string;

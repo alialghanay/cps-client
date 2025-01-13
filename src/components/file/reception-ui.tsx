@@ -11,6 +11,7 @@ import {
 } from "@/lib/features/file/action";
 import fileStatus from "@/lib/jsons/file-status.json";
 import { useRouter } from "next/navigation";
+import { clearPostReceptionResponse } from "@/lib/features/file/slice";
 
 const ReceptionUi = () => {
   const { data } = useSession();
@@ -23,7 +24,9 @@ const ReceptionUi = () => {
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;
-    dispatch(GetFileReception({ token, name: search, page }));
+    dispatch(GetFileReception({ token, name: search, page })).then((res) => {
+      dispatch(clearPostReceptionResponse());
+    });
   }, [dispatch, data, search, page, isDialogOpen]);
 
   interface IColumn extends IGetFileReception {

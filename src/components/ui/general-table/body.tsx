@@ -22,7 +22,7 @@ const Body = <T,>({ columns, data, renderCell, events }: IBodyProps<T>) => {
                 className={`text-center border-t-3 border-white`}
               >
                 {renderCell
-                  ? renderCell(row, col.accessor as string)
+                  ? renderCell(row, col.accessor as string, rowIndex)
                   : (row[col.accessor as keyof T] as React.ReactNode)}
               </TableCell>
             ))}

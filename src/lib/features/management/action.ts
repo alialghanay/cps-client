@@ -27,7 +27,7 @@ export const GetMedicalFacilities = createAsyncThunk(
     try {
       // Build query parameters dynamically
       const params = new URLSearchParams();
-      if (search) params.append("name", search);
+      if (search) params.append("search", search);
       if (page) params.append("page", page.toString());
 
       // Make the request

@@ -27,6 +27,9 @@ const fileSlice = createSlice({
     clearError: (state) => {
       state.Error = null;
     },
+    clearPostReceptionResponse: (state) => {
+      state.postReceptionResponse = null;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(GetFileReports.pending, (state) => {
@@ -139,5 +142,5 @@ const fileSlice = createSlice({
   },
 });
 
-export const { clearError } = fileSlice.actions;
+export const { clearError, clearPostReceptionResponse } = fileSlice.actions;
 export default fileSlice.reducer;

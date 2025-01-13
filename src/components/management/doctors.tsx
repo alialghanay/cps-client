@@ -60,7 +60,10 @@ const DoctorsUi = () => {
             page: page || 1,
             setPage: (page) => console.log(page),
           }}
-          renderCell={(item, column) => {
+          renderCell={(item, column, index) => {
+            if (column === "id") {
+              return index + 1;
+            }
             if (column === "isActive") {
               return (
                 <div className="flex items-center justify-center gap-2">

@@ -1,6 +1,6 @@
 import validatePassword from "@/hooks/validate-password";
 import { z } from "zod";
-import staffRoles from "@/lib/jsons/staff-roles.json";
+import employeeRoles from "@/lib/jsons/employee-roles.json";
 
 export const addFormSchema = z
   .object({
@@ -46,7 +46,7 @@ export const addFormSchema = z
         message: "يجب أن يكون البريد الإلكتروني صالحًا.",
       }),
     role: z.enum([
-      ...(staffRoles.map((role) => role.value) as [string, ...string[]]),
+      ...(employeeRoles.map((role) => role.value) as [string, ...string[]]),
     ]),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -82,4 +82,7 @@ export const editFormSchema = z.object({
     .email({
       message: "يجب أن يكون البريد الإلكتروني صالحًا.",
     }),
+  role: z.enum([
+    ...(employeeRoles.map((role) => role.value) as [string, ...string[]]),
+  ]),
 });

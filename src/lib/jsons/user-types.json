@@ -1,18 +1,26 @@
 [
   {
-    "id": 1,
-    "name": "ADMIN"
+    "label": "مدير",
+    "value": "admin"
   },
   {
-    "id": 2,
-    "name": "PATIENT"
+    "label": "مدخل بيانات",
+    "value": "data_entry"
   },
   {
-    "id": 3,
-    "name": "DOCTOR"
+    "label": "موضف استقبال",
+    "value": "reception"
   },
   {
-    "id": 4,
-    "name": "RECEPTION"
+    "label": "طبيب",
+    "value": "sho"
+  },
+  {
+    "label": "اخصائي",
+    "value": "specialist"
+  },
+  {
+    "label": "استشاري",
+    "value": "consultant"
   }
 ]

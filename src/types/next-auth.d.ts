@@ -1,6 +1,15 @@
 import NextAuth, { DefaultSession } from "next-auth";
 declare module "next-auth" {
-  type userType = "admin" | "doctor" | "patient" | "reception";
+  type userType =
+    | "admin"
+    | "sho"
+    | "reception"
+    | "specialist"
+    | "consultant"
+    | "patient"
+    | "data_entry";
+
+  type resetPasswordType = "patient" | "doctor" | "employee";
 
   interface User {
     id: number;
@@ -31,7 +40,7 @@ declare module "next-auth" {
     step: 1;
     email: string;
     username: string;
-    userType: userType;
+    userType: resetPasswordType;
   };
 
   type ForgetPasswordStepOneResponse = {
@@ -42,7 +51,7 @@ declare module "next-auth" {
     step: 2;
     email: string;
     username: string;
-    userType: userType;
+    userType: resetPasswordType;
     otpCode: string;
   };
 
@@ -124,19 +133,10 @@ declare module "next-auth" {
   }
 
   // staff
-  type StaffRole = "Admin" | "Reception";
+  type EmployeeRole = "admin" | "reception" | "data_entry";
 
-  interface GetStaff {
-    id: number;
-    username: string;
-    name: string;
-    email: string;
-    role: StaffRole;
-    isActive: boolean;
-  }
-
-  // admin
-  interface GetAdmin {
+  // employee
+  interface GetEmployee {
     id: number;
     lastLogin: string;
     username: string;
@@ -144,75 +144,39 @@ declare module "next-auth" {
     email: string;
     isActive: boolean;
     dateJoined: string;
+    role: EmployeeRole;
   }
 
-  interface PostAdmin {
+  interface PostEmployee {
     username: string;
     password: string;
     firstName: string;
     lastName: string;
     email: string;
+    role: EmployeeRole;
   }
 
-  interface PutAdmin {
+  interface PutEmployee {
     id: number;
     username: string;
     firstName: string;
     lastName: string;
     email: string;
+    role: EmployeeRole;
   }
 
-  interface DeleteAdmin {
+  interface DeleteEmployee {
     id: number;
   }
 
-  interface PatchAdmin {
+  interface PatchEmployee {
     id: number;
     username?: string;
     password?: string;
     firstName?: string;
     lastName?: string;
     email?: string;
-    isActive?: boolean;
-  }
-
-  // reception
-  interface GetReception {
-    id: number;
-    username: string;
-    name: string;
-    role: "Reception";
-    isActive: boolean;
-  }
-
-  interface PostReception {
-    username: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-  }
-
-  interface PutReception {
-    id: number;
-    username: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-  }
-
-  interface DeleteReception {
-    id: number;
-  }
-
-  interface PatchReception {
-    id: number;
-    username?: string;
-    password?: string;
-    firstName?: string;
-    lastName?: string;
-    email?: string;
-    isActive?: boolean;
+    role?: EmployeeRole;
   }
 
   // patient

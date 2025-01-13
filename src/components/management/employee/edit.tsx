@@ -14,55 +14,55 @@ import {
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PutAdmin, PutReception } from "@/lib/features/user/action";
+import { PutEmployee } from "@/lib/features/user/action";
 import { useAppDispatch } from "@/hooks/redux-hooks";
 import {
-  PutAdmin as IPutAdmin,
-  PutReception as IPutReception,
-  GetStaff,
+  EmployeeRole,
+  GetEmployee,
+  PutEmployee as IPutEmployee,
 } from "next-auth";
 import nameSpliter from "@/hooks/name-spliter";
 import { editFormSchema as formSchema } from "./schemas";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import employeeRoles from "@/lib/jsons/employee-roles.json";
 
 interface EditStaffProps {
   token?: string;
   setOpened: (opened: boolean) => void;
-  staff: GetStaff;
+  employee: GetEmployee;
 }
 
-const EditStaff = ({ staff, setOpened, token }: EditStaffProps) => {
+const EditStaff = ({ employee, setOpened, token }: EditStaffProps) => {
   const dispatch = useAppDispatch();
-  const { firstName, lastName } = nameSpliter(staff.name);
+  const { firstName, lastName } = nameSpliter(employee.name);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: staff.username ?? "",
+      username: employee.username ?? "",
       firstName: firstName ?? "",
       lastName: lastName ?? "",
-      email: staff.email ?? "",
+      email: employee.email ?? "",
+      role: employee.role ?? "",
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    if (staff.role === "Admin") {
-      const admin: IPutAdmin = {
-        id: staff.id,
-        username: values.username,
-        firstName: values.firstName,
-        lastName: values.lastName,
-        email: values.email,
-      };
-      await dispatch(PutAdmin({ putreq: admin, token: token }));
-    } else {
-      const reception: IPutReception = {
-        id: staff.id,
-        username: values.username,
-        firstName: values.firstName,
-        lastName: values.lastName,
-        email: values.email,
-      };
-      await dispatch(PutReception({ putreq: reception, token: token }));
-    }
+    const putreq: IPutEmployee = {
+      id: employee.id,
+      username: values.username,
+      firstName: values.firstName,
+      lastName: values.lastName,
+      email: values.email,
+      role: values.role as EmployeeRole,
+    };
+    console.log(putreq);
+    await dispatch(PutEmployee({ token, putreq }));
     setOpened(false);
   }
   return (
@@ -141,7 +141,36 @@ const EditStaff = ({ staff, setOpened, token }: EditStaffProps) => {
             </FormItem>
           )}
         />
-
+        <FormField
+          control={form.control}
+          name="role"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>الدور</FormLabel>
+              <FormControl>
+                <Select
+                  onValueChange={field.onChange}
+                  name={field.name}
+                  value={field.value}
+                  dir="rtl"
+                  required
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="الدور" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {employeeRoles.map((type) => (
+                      <SelectItem key={type.value} value={type.value}>
+                        {type.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <div className="flex justify-center">
           <Button type="submit" variant="secondary">
             تعديل

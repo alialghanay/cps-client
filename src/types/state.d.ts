@@ -1,6 +1,6 @@
 declare module "state" {
   import { INames } from "ui";
-  import { ForgetPassword, GetDoctor, GetStaff } from "next-auth";
+  import { ForgetPassword, GetDoctor, GetEmployee } from "next-auth";
   import {
     GetDepartment,
     GetMedicalFacility,
@@ -37,8 +37,8 @@ declare module "state" {
     forgetPassword: ForgetPassword | null;
     doctors: DjangoPaginated<GetDoctor> | null;
     doctor: GetDoctor | null;
-    staffs: DjangoPaginated<GetStaff> | null;
-    staff: GetStaff | null;
+    employees: DjangoPaginated<GetEmployee> | null;
+    employee: GetEmployee | null;
   }
 
   interface ManagementState extends State {

@@ -89,6 +89,7 @@ const ClinicDataForm = () => {
             <FormControl>
               <textarea
                 {...field}
+                dir="ltr"
                 className="w-full h-24 p-2 border border-gray-300 rounded-md"
               />
             </FormControl>

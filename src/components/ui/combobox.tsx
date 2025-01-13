@@ -56,11 +56,13 @@ const ComboBox = ({
           className="w-full justify-between"
           disabled={disabled}
         >
-          {disabled
-            ? `${disabledText}`
-            : value && data
-            ? data.find((item) => item.value === value)?.label
-            : "اختر " + name}
+          <span className="block truncate">
+            {disabled
+              ? `${disabledText}`
+              : value && data
+              ? data.find((item) => item.value === value)?.label
+              : "اختر " + name}
+          </span>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>

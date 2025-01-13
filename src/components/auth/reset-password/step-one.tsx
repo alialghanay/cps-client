@@ -24,13 +24,9 @@ import {
 } from "@/components/ui/select";
 import { ForgetPassword } from "@/lib/features/user/action";
 import Image from "next/image";
+import userTypes from "@/lib/jsons/users-reset-password.json";
+import { resetPasswordType } from "next-auth";
 
-const userTypeLabels = [
-  { value: "admin", label: "مدير" },
-  { value: "doctor", label: "طبيب" },
-  { value: "patient", label: "مريض" },
-  { value: "reception", label: "استقبال" },
-];
 const formSchema = z.object({
   username: z.string({
     required_error: "يجب أن تدخل اسم المستخدم.",
@@ -39,7 +35,9 @@ const formSchema = z.object({
   email: z.string().email({
     message: "يجب أن يكون البريد الإلكتروني صالحًا.",
   }),
-  userType: z.enum(["admin", "doctor", "patient", "reception", ""]),
+  userType: z.enum([
+    ...(userTypes.map((item) => item.value) as [string, ...string[]]),
+  ]),
 });
 
 const StepOne = () => {
@@ -61,7 +59,7 @@ const StepOne = () => {
         step: 1,
         email: values.email,
         username: values.username,
-        userType: values.userType,
+        userType: values.userType as resetPasswordType,
       })
     );
   };
@@ -133,7 +131,7 @@ const StepOne = () => {
                       <SelectValue placeholder="المهمة" />
                     </SelectTrigger>
                     <SelectContent>
-                      {userTypeLabels.map((item) => (
+                      {userTypes.map((item) => (
                         <SelectItem key={item.value} value={item.value}>
                           {item.label}
                         </SelectItem>

@@ -21,7 +21,7 @@ const sides: ISides = {
         },
         {
           title: "الكادر الوظيفي",
-          url: "/management/staff",
+          url: "/management/employee",
         },
       ],
       icon: ClipboardList,
