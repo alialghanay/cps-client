@@ -1,4 +1,4 @@
-import EditFile from "@/components/file/reception/edit-file";
+import EditFile from "@/components/file/diagnosis/edit";
 import PageContiner from "@/components/ui/page-continer";
 
 export default function Reception() {

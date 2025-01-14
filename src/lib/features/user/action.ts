@@ -19,6 +19,7 @@ import {
 import useAxios from "@/hooks/use-axios";
 import convertToFormData from "@/hooks/convert-to-form-data";
 import { DjangoPaginated } from "state";
+import { INames } from "ui";
 
 export const ForgetPassword = createAsyncThunk(
   "user/forgetPassword",
@@ -239,6 +240,32 @@ export const ToggleUserActive = createAsyncThunk(
       await axios.post(`/auth/user/${toggle.id}/toggle-status/`, toggle);
     } catch (error: any) {
       console.log(error);
+      throw error;
+    }
+  }
+);
+
+export const GetDataEntryList = createAsyncThunk(
+  "user/getDataEntryList",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token: token });
+    try {
+      const { data } = await axios.get("/auth/api/data-entry-names/");
+      return data as INames[];
+    } catch (error: any) {
+      throw error;
+    }
+  }
+);
+
+export const GetShoList = createAsyncThunk(
+  "user/getShoList",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token: token });
+    try {
+      const { data } = await axios.get("/auth/api/sho-names/");
+      return data as INames[];
+    } catch (error: any) {
       throw error;
     }
   }

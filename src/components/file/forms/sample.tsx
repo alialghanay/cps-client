@@ -17,6 +17,7 @@ import {
   GetCytologyNames,
   GetSubOrgansNames,
 } from "@/lib/features/management/action";
+import { Textarea } from "@/components/ui/textarea";
 
 interface SampleProps {
   sampleIndex: number;
@@ -126,11 +127,7 @@ const SampleForm = ({ sampleIndex, token }: SampleProps) => {
           <FormItem className="col-span-2 md:col-span-3">
             <FormLabel>وصف العينة (specimen):</FormLabel>
             <FormControl>
-              <textarea
-                {...field}
-                className="w-full h-24 p-2 border border-gray-300 rounded-md"
-                dir="ltr"
-              />
+              <Textarea {...field} dir="ltr" />
             </FormControl>
             <FormMessage />
           </FormItem>

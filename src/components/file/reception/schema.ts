@@ -138,3 +138,9 @@ const formSchema = z.object({
 });
 
 export default formSchema;
+
+export const assignFileSchema = z.object({
+  id: z.number(),
+  shoId: z.number().optional(),
+  dataEntryId: z.number().optional(),
+});

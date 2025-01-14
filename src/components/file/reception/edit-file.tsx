@@ -18,8 +18,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Trash } from "lucide-react";
 import formSchema from "./schema";
-import { PutFileReception } from "@/lib/features/file/action";
-import { PutFileReception as IPutFileReception, SampleType } from "file";
+import { PutFile } from "@/lib/features/file/action";
+import { PutFile as IPutFile, SampleType } from "file";
 import nameSpliter from "@/hooks/name-spliter";
 import { useParams, useRouter } from "next/navigation";
 
@@ -27,9 +27,7 @@ const EditFile = () => {
   const dispatch = useAppDispatch();
   const { data } = useSession();
   const { id } = useParams();
-  const { Error, isLoading, receptionFile } = useAppSelector(
-    (state) => state.file
-  );
+  const { Error, isLoading, file } = useAppSelector((state) => state.file);
   const [sampleCount, setSampleCount] = useState(1);
   const router = useRouter();
   useEffect(() => {
@@ -42,86 +40,83 @@ const EditFile = () => {
   }, [dispatch, data, id]);
 
   useEffect(() => {
-    setSampleCount(receptionFile?.sample.length ?? 1);
-    console.log(receptionFile);
-  }, [receptionFile]);
+    setSampleCount(file?.sample.length ?? 1);
+  }, [file]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     const { firstName, middleName, lastName } = nameSpliter(
       values.patient.fullNameInEnglish ?? values.patient.fullNameInArabic
     );
-    const postreq: IPutFileReception = {
-      id: receptionFile?.id ?? 0,
+    const body: IPutFile = {
+      id: file?.id ?? 0,
       clinicData: {
         ...values.clinicData,
-        id: receptionFile?.clinicData.id ?? 0,
+        id: file?.clinicData.id ?? 0,
       },
       patient: {
         ...values.patient,
         firstName,
         middleName,
         lastName,
-        id: receptionFile?.patient.id ?? 0,
+        id: file?.patient.id ?? 0,
       },
       sample: [
         ...values.samples.map((sample, i) => ({
           ...sample,
           sampleType: sample.sampleType as SampleType,
           image: null,
-          id: receptionFile?.sample[i]?.id ?? 0,
+          id: file?.sample[i]?.id ?? 0,
         })),
       ],
     };
-    dispatch(PutFileReception({ postreq, token: data?.user.access })).then(
-      (res) => {
-        if (res.meta.requestStatus === "fulfilled") {
-          router.back();
-        }
+    dispatch(PutFile({ body, token: data?.user.access })).then((res) => {
+      if (res.meta.requestStatus === "fulfilled") {
+        router.back();
       }
-    );
+    });
   };
 
   const methods = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       patient: {
-        fullNameInArabic: receptionFile?.patient.fullNameInArabic ?? "",
-        fullNameInEnglish: receptionFile?.patient.name ?? "",
-        birthDate: receptionFile?.patient.birthDate ?? "",
-        motherName: receptionFile?.patient.motherName ?? "",
-        address: receptionFile?.patient.address ?? "",
-        phoneNumber: receptionFile?.patient.phoneNumber ?? "",
-        email: receptionFile?.patient.email ?? "",
-        nationality: receptionFile?.patient.nationality ?? undefined,
+        fullNameInArabic: file?.patient.fullNameInArabic ?? "",
+        fullNameInEnglish: file?.patient.name ?? "",
+        birthDate: file?.patient.birthDate ?? "",
+        motherName: file?.patient.motherName ?? "",
+        address: file?.patient.address ?? "",
+        phoneNumber: file?.patient.phoneNumber ?? "",
+        email: file?.patient.email ?? "",
+        nationality: file?.patient.nationality ?? undefined,
         nationalId:
-          receptionFile?.patient.nationality === 10
-            ? receptionFile?.patient.username
-            : "",
+          file?.patient.nationality === 10
+            ? file?.patient.idOrPassport
+            : undefined,
         passportNumber:
-          receptionFile?.patient.nationality !== 10
-            ? receptionFile?.patient.username
-            : "",
-        city: receptionFile?.patient.city ?? undefined,
-        residence: receptionFile?.patient.residence ?? undefined,
-        gender: receptionFile?.patient.gender ?? undefined,
+          file?.patient.nationality !== 10
+            ? file?.patient.idOrPassport
+            : undefined,
+        city: file?.patient.city ?? undefined,
+        residence: file?.patient.residence ?? undefined,
+        gender: file?.patient.gender ?? undefined,
       },
       clinicData: {
-        hbvStatus: receptionFile?.clinicData.hbvStatus ?? false,
-        hcvStatus: receptionFile?.clinicData.hcvStatus ?? false,
-        hivStatus: receptionFile?.clinicData.hivStatus ?? false,
-        doctor: receptionFile?.clinicData.doctor ?? "",
-        histroy: receptionFile?.clinicData.histroy ?? "",
-        medicalFacility: receptionFile?.clinicData.medicalFacility ?? undefined,
-        department: receptionFile?.clinicData.department ?? undefined,
+        hbvStatus: file?.clinicData.hbvStatus ?? false,
+        hcvStatus: file?.clinicData.hcvStatus ?? false,
+        hivStatus: file?.clinicData.hivStatus ?? false,
+        doctor: file?.clinicData.doctor ?? "",
+        histroy: file?.clinicData.histroy ?? "",
+        medicalFacility: file?.clinicData.medicalFacility ?? undefined,
+        department: file?.clinicData.department ?? undefined,
       },
       samples:
-        receptionFile?.sample.map((sample) => ({
+        file?.sample.map((sample) => ({
           sampleType: sample.sampleType,
           specimen: sample.specimen,
           sampleDate: sample.sampleDate,
           sampleSource: sample.sampleSource,
           image: null,
-        })) ?? [],
+        })) ?? undefined,
     },
   });
 
@@ -130,7 +125,7 @@ const EditFile = () => {
       <div className="flex justify-between items-center p-6">
         <div className="flex flex-col gap-2">
           <h1 className="text-primary text-4xl font-bold">
-            تعديل الملف {receptionFile?.fileNo}
+            تعديل الملف {file?.fileNo}
           </h1>
           <p className="text-muted-foreground text-center text-sm">
             تعديل بيانات الملف

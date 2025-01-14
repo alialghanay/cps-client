@@ -11,6 +11,8 @@ import {
   DeleteDoctor,
   PutDoctor,
   ToggleUserActive,
+  GetDataEntryList,
+  GetShoList,
 } from "./action";
 import { toast } from "sonner";
 
@@ -22,6 +24,8 @@ const initialState: UserState = {
   employee: null,
   doctors: null,
   doctor: null,
+  dataEntryList: [],
+  shoList: [],
 };
 
 const userSlice = createSlice({
@@ -244,6 +248,42 @@ const userSlice = createSlice({
       state.isLoading = false;
       toast.dismiss();
       const error = "حدث خطأ أثناء تغيير حالة المستخدم";
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(GetDataEntryList.pending, (state) => {
+      state.isLoading = true;
+      state.Error = null;
+      toast.loading("جاري جلب قائمة موظفي الإدخال");
+    });
+    builder.addCase(GetDataEntryList.fulfilled, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      toast.success("تم جلب قائمة موظفي الإدخال بنجاح");
+      state.dataEntryList = action.payload;
+    });
+    builder.addCase(GetDataEntryList.rejected, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      const error = "حدث خطأ أثناء جلب قائمة موظفي الإدخال";
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(GetShoList.pending, (state) => {
+      state.isLoading = true;
+      state.Error = null;
+      toast.loading("جاري جلب قائمة الاطباء");
+    });
+    builder.addCase(GetShoList.fulfilled, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      toast.success("تم جلب قائمة الاطباء بنجاح");
+      state.shoList = action.payload;
+    });
+    builder.addCase(GetShoList.rejected, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      const error = "حدث خطأ أثناء جلب قائمة الاطباء";
       toast.error(error);
       state.Error = error;
     });

@@ -4,32 +4,31 @@ import CPSTable from "../ui/general-table/table";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { Column } from "ui";
-import { GetFileReception as IGetFileReception } from "file";
-import {
-  GetFileReception,
-  GetFileReceptionByid,
-} from "@/lib/features/file/action";
+import { GetFile as IGetFile } from "file";
+import { GetFiles, GetFileById } from "@/lib/features/file/action";
 import fileStatus from "@/lib/jsons/file-status.json";
 import { useRouter } from "next/navigation";
 import { clearPostReceptionResponse } from "@/lib/features/file/slice";
+import DialogUi from "../ui/general-dialog/dialog";
+import AssignFile from "./reception/assign-file";
 
 const ReceptionUi = () => {
   const { data } = useSession();
-  const { receptionFiles } = useAppSelector((state) => state.file);
+  const { files, file } = useAppSelector((state) => state.file);
   const { isDialogOpen, search } = useAppSelector((state) => state.ui);
   const dispatch = useAppDispatch();
   const [page, setPage] = useState<number>();
   const router = useRouter();
-
+  const [assignFile, setAssignFile] = useState<boolean>(false);
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;
-    dispatch(GetFileReception({ token, name: search, page })).then((res) => {
+    dispatch(GetFiles({ token, search, page })).then((res) => {
       dispatch(clearPostReceptionResponse());
     });
-  }, [dispatch, data, search, page, isDialogOpen]);
+  }, [dispatch, data, search, page, isDialogOpen, assignFile]);
 
-  interface IColumn extends IGetFileReception {
+  interface IColumn extends IGetFile {
     birthDate?: string;
     sampleDetails?: string;
   }
@@ -55,12 +54,12 @@ const ReceptionUi = () => {
       <h1 className="text-primary text-2xl font-bold my-4 lg:mr-12">
         جدول المرضي :
       </h1>
-      {receptionFiles ? (
+      {files ? (
         <CPSTable
           columns={columns}
-          data={receptionFiles.results}
+          data={files.results}
           pagination={{
-            count: receptionFiles.count,
+            count: files.count,
             countPerPage: 5,
             page: page || 1,
             setPage: (page) => {
@@ -101,16 +100,39 @@ const ReceptionUi = () => {
           events={{
             onEdit(item) {
               dispatch(
-                GetFileReceptionByid({ token: data?.user.access, id: item.id })
+                GetFileById({ token: data?.user.access, id: item.id })
               ).then((res) => {
                 res.meta.requestStatus === "fulfilled" &&
                   router.push(`/reception/edit/${item.id}`);
+              });
+            },
+            onView(item) {
+              dispatch(
+                GetFileById({ token: data?.user.access, id: item.id })
+              ).then((res) => {
+                setAssignFile(true);
               });
             },
           }}
         />
       ) : (
         <CPSTable columns={columns} data={[]} />
+      )}
+      {file && (
+        <DialogUi
+          title={`رقم الملف: ${file.fileNo}`}
+          description={`تم انشائه بواسطة: ${file.createdBy.username} في
+        ${new Date(file.createdAt).toLocaleDateString()}`}
+          open={assignFile}
+          onOpenChange={setAssignFile}
+        >
+          <AssignFile
+            token={data?.user.access}
+            setOpened={setAssignFile}
+            file={file}
+            userTypes={data?.user.userType}
+          />
+        </DialogUi>
       )}
     </div>
   );

@@ -6,7 +6,12 @@ declare module "file" {
     PostPatientResponse,
     PutPatient,
   } from "next-auth";
-  // sample
+
+  /**
+   * -----------------------
+   * SAMPLE (histology, etc.)
+   * -----------------------
+   */
   type SampleType =
     | "histology"
     | "second_openion"
@@ -14,6 +19,7 @@ declare module "file" {
     | "cytology"
     | "immunohistochemistry"
     | "revision";
+
   interface GetSample {
     id: number;
     sampleSource: number;
@@ -40,10 +46,6 @@ declare module "file" {
     image: File | null;
   }
 
-  interface DeleteSample {
-    id: number;
-  }
-
   interface PatchSample {
     id?: number;
     sampleSource?: number;
@@ -53,7 +55,15 @@ declare module "file" {
     image?: File | null;
   }
 
-  // clinic data
+  interface DeleteSample {
+    id: number;
+  }
+
+  /**
+   * -------------------
+   * CLINIC DATA (File)
+   * -------------------
+   */
   interface GetClinicData {
     id: number;
     histroy: string;
@@ -87,10 +97,6 @@ declare module "file" {
     doctor: string;
   }
 
-  interface DeleteClinicData {
-    id: number;
-  }
-
   interface PatchClinicData {
     id?: number;
     histroy?: string;
@@ -101,7 +107,17 @@ declare module "file" {
     department?: number;
     doctor?: number;
   }
-  type dataEntry = {
+
+  interface DeleteClinicData {
+    id: number;
+  }
+
+  /**
+   * --------------------------
+   * DIAGNOSIS (Embedded/File)
+   * --------------------------
+   */
+  type DataEntry = {
     id: number;
     username: string;
     email: string;
@@ -110,69 +126,68 @@ declare module "file" {
 
   interface GetDiagnoses {
     id: number;
-    dataEntry: dataEntry;
     macroscopic: string;
     microscopic: string;
-    reserve: string;
+    reserve: boolean; // e.g. "positive" or "negative"
     timestamp: string;
     isApproved: boolean;
     diagnosis: string;
-    sho: number;
-    toummorType: number;
-    referringDoctors: number[];
+    toummorType: number; // FK to a Tumor
   }
 
   interface PostDiagnoses {
     macroscopic: string;
     microscopic: string;
-    reserve: string;
+    reserve: boolean;
     diagnosis: string;
     isApproved: boolean;
-    sho: number;
     toummorType: number;
-    referringDoctors: number[];
   }
 
   interface PutDiagnoses {
     id: number;
     macroscopic: string;
     microscopic: string;
-    reserve: string;
+    reserve: boolean;
     diagnosis: string;
     isApproved: boolean;
-    sho: number;
     toummorType: number;
-    referringDoctors: number[];
-  }
-
-  interface DeleteDiagnoses {
-    id: number;
   }
 
   interface PatchDiagnoses {
     id?: number;
     macroscopic?: string;
     microscopic?: string;
-    reserve?: string;
+    reserve?: boolean;
     diagnosis?: string;
     isApproved?: boolean;
-    sho?: number;
     toummorType?: number;
-    referringDoctors?: number[];
   }
 
-  // file oprations
+  interface DeleteDiagnoses {
+    id: number;
+  }
 
-  type FileStatus = "pending" | "waiting_approval" | "ready_download";
+  /**
+   * -------------------------
+   * FILE MODEL (Main Entry)
+   * -------------------------
+   */
+  type FileStatus =
+    | "pending"
+    | "assigned" // newly added
+    | "waiting_approval"
+    | "ready_download";
 
   interface GetFile {
     id: number;
-    createdBy: dataEntry;
-    updatedBy: dataEntry;
+    createdBy: DataEntry;
+    updatedBy: DataEntry;
     status: FileStatus;
     fileNo: string;
     patient: GetPatient;
     clinicData: GetClinicData;
+    diagnosis?: GetDiagnoses; // If present
     sample: GetSample[];
     createdAt: string;
   }
@@ -181,15 +196,17 @@ declare module "file" {
     patient: PostPatient;
     clinicData: PostClinicData;
     sample: PostSample[];
+    // diagnosis is optional at creation
+    diagnosis?: PostDiagnoses;
   }
 
   interface PostFileResponse {
     id: number;
     status: FileStatus;
     fileNo: string;
-    patient: PostPatientResponse; // response with password
+    patient: PostPatientResponse; // includes auto-generated password
     clinicData: GetClinicData;
-    diagnosis: GetDiagnoses;
+    diagnosis?: GetDiagnoses;
     sample: GetSample[];
     createdAt: string;
   }
@@ -199,10 +216,8 @@ declare module "file" {
     patient: PutPatient;
     clinicData: PutClinicData;
     sample: PutSample[];
-  }
-
-  interface DeleteFile {
-    id: number;
+    // optional: diagnosis updates
+    diagnosis?: PutDiagnoses | PostDiagnoses;
   }
 
   interface PatchFile {
@@ -210,34 +225,17 @@ declare module "file" {
     patient?: PatchPatient;
     clinicData?: PatchClinicData;
     sample?: PatchSample[];
+    // optional: diagnosis?
+    diagnosis?: PatchDiagnoses;
   }
 
-  // file reception
-  interface GetFileReception extends GetFile {}
-  interface PostFileReception extends PostFile {}
-  interface PutFileReception extends PutFile {}
-  interface DeleteFileReception extends DeleteFile {}
-  interface PatchFileReception extends PatchFile {}
-
-  // file diagnoses
-  interface GetFileDiagnoses extends GetFile {
-    diagnosis: GetDiagnoses;
-  }
-  interface PostFileDiagnoses extends PostFile {
-    diagnosis: PostDiagnoses;
-  }
-  interface PutFileDiagnoses extends PutFile {
-    diagnosis: PutDiagnoses;
-  }
-  interface DeleteFileDiagnoses extends DeleteFile {}
-  interface PatchFileDiagnoses extends PatchFile {
-    diagnosis: PatchDiagnoses;
+  interface DeleteFile {
+    id: number;
   }
 
-  // file report
-  interface GetFileReport extends GetFileDiagnoses {}
-  interface PostFileReport extends PostFileDiagnoses {}
-  interface PutFileReport extends PutFileDiagnoses {}
-  interface DeleteFileReport extends DeleteFile {}
-  interface PatchFileReport extends PatchFileDiagnoses {}
+  interface AssignFile {
+    id: number;
+    shoId?: number;
+    dataEntryId?: number;
+  }
 }

@@ -180,3 +180,17 @@ export const GetCytologyNames = createAsyncThunk(
     }
   }
 );
+
+export const GetTumor = createAsyncThunk(
+  "management/GetTumor",
+  async ({ token }: { token?: string }): Promise<INames[]> => {
+    const axios = useAxios({ auth: true, token });
+    const route = "/management/api/tumor/";
+    try {
+      const { data } = await axios.get(route);
+      return data as INames[];
+    } catch (error) {
+      throw error;
+    }
+  }
+);

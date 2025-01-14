@@ -11,6 +11,7 @@ import {
   GetCity,
   GetCytologyNames,
   GetSubOrgansNames,
+  GetTumor,
 } from "./action";
 import { toast } from "sonner";
 const initialState: ManagementState = {
@@ -25,7 +26,7 @@ const initialState: ManagementState = {
   nationalities: null,
   cytologies: null,
   subOrgans: null,
-  tumors: null,
+  tumors: [],
 };
 
 const managementSlice = createSlice({
@@ -209,6 +210,24 @@ const managementSlice = createSlice({
       state.sampleSource = action.payload;
     });
     builder.addCase(GetSubOrgansNames.rejected, (state, action) => {
+      const error = action.error.message || "حدث خطأ ما";
+      state.isLoading = false;
+      toast.dismiss();
+      toast.error(error);
+      state.Error = error;
+    });
+    builder.addCase(GetTumor.pending, (state) => {
+      state.isLoading = true;
+      toast.loading("جاري تحميل الأورام");
+      state.Error = null;
+    });
+    builder.addCase(GetTumor.fulfilled, (state, action) => {
+      state.isLoading = false;
+      toast.dismiss();
+      toast.success("تم تحميل الأورام بنجاح");
+      state.tumors = action.payload;
+    });
+    builder.addCase(GetTumor.rejected, (state, action) => {
       const error = action.error.message || "حدث خطأ ما";
       state.isLoading = false;
       toast.dismiss();

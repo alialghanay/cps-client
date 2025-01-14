@@ -11,6 +11,7 @@ import ComboBox from "@/components/ui/combobox";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAppSelector } from "@/hooks/redux-hooks";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 const ClinicDataForm = () => {
   const { control } = useFormContext();
@@ -87,11 +88,7 @@ const ClinicDataForm = () => {
           <FormItem className="col-span-2 md:col-span-3">
             <FormLabel>التاريخ المرضي (histroy):</FormLabel>
             <FormControl>
-              <textarea
-                {...field}
-                dir="ltr"
-                className="w-full h-24 p-2 border border-gray-300 rounded-md"
-              />
+              <Textarea {...field} dir="ltr" />
             </FormControl>
             <FormMessage />
           </FormItem>

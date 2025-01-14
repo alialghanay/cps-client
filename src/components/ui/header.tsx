@@ -8,6 +8,7 @@ import SearchBar from "./searchbar";
 import { useAppDispatch, useAppSelector } from "@/hooks/redux-hooks";
 import { setSearch, openDialog } from "@/lib/features/ui/slice";
 import { User } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
   const dispatch = useAppDispatch();
@@ -15,6 +16,7 @@ const Header = () => {
   const isMobile = useIsMobile();
   const { data } = useSession();
   const user = data?.user;
+  const pathName = usePathname();
 
   const handleSearch = (text: string) => {
     dispatch(setSearch(text));
@@ -51,6 +53,7 @@ const Header = () => {
             placeholder="االبحث"
             setText={handleSearch}
             onClick={handleOnClick}
+            pathName={pathName}
           />
         </div>
       </header>
@@ -62,6 +65,7 @@ const Header = () => {
         placeholder="االبحث"
         setText={handleSearch}
         onClick={handleOnClick}
+        pathName={pathName}
       />
       <div className="flex items-center gap-4 text-primary">
         مرحباً, {user && user.name}

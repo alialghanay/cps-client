@@ -145,29 +145,6 @@ declare module "management" {
     country?: number;
   }
 
-  interface GetTumor {
-    id: number;
-    name: string;
-  }
-
-  interface PostTumor {
-    name: string;
-  }
-
-  interface PutTumor {
-    id: number;
-    name: string;
-  }
-
-  interface DeleteTumor {
-    id: number;
-  }
-
-  interface PatchTumor {
-    id: number;
-    name?: string;
-  }
-
   type SystemType = "organ" | "cytology";
 
   interface GetSystem {

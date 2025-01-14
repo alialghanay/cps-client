@@ -4,24 +4,26 @@ import CPSTable from "../ui/general-table/table";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { Column } from "ui";
-import { GetFileDiagnoses as IGetFileDiagnoses } from "file";
-import { GetFileDiagnoses } from "@/lib/features/file/action";
+import { GetFile } from "file";
+import { GetFileById, GetFiles } from "@/lib/features/file/action";
 import fileStatus from "@/lib/jsons/file-status.json";
+import { useRouter } from "next/navigation";
 
 const DiagnosisUi = () => {
   const { data } = useSession();
-  const { diagnosesFiles } = useAppSelector((state) => state.file);
+  const { files } = useAppSelector((state) => state.file);
   const { isDialogOpen, search } = useAppSelector((state) => state.ui);
   const dispatch = useAppDispatch();
   const [page, setPage] = useState<number>();
+  const router = useRouter();
 
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;
-    dispatch(GetFileDiagnoses({ token }));
+    dispatch(GetFiles({ token }));
   }, [dispatch, data, search, page, isDialogOpen]);
 
-  interface IColumn extends IGetFileDiagnoses {
+  interface IColumn extends GetFile {
     birthDate?: string;
     sampleDetails?: string;
     approval?: boolean;
@@ -44,12 +46,12 @@ const DiagnosisUi = () => {
       <h1 className="text-primary text-2xl font-bold my-4 lg:mr-12">
         جدول المرضي :
       </h1>
-      {diagnosesFiles ? (
+      {files ? (
         <CPSTable
           columns={columns}
-          data={diagnosesFiles.results}
+          data={files.results}
           pagination={{
-            count: diagnosesFiles.count,
+            count: files.count,
             countPerPage: 5,
             page: page || 1,
             setPage: (page) => {
@@ -84,15 +86,21 @@ const DiagnosisUi = () => {
                   status.value === item.status ? status.label : ""
                 );
               case "approval":
-                return item.diagnosis.isApproved ? "موافق" : "غير موافق";
+                return item.diagnosis?.isApproved
+                  ? "تم الموافقة"
+                  : "لم يوافق عليه بعد";
               default:
                 return;
             }
           }}
           events={{
             onEdit(item) {
-              // setEditData(item);
-              // setEditOpen(true);
+              dispatch(
+                GetFileById({ token: data?.user.access, id: item.id })
+              ).then((res) => {
+                res.meta.requestStatus === "fulfilled" &&
+                  router.push(`/diagnosis/edit/${item.id}`);
+              });
             },
           }}
         />

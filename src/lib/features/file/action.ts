@@ -1,105 +1,76 @@
 import useAxios from "@/hooks/use-axios";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import {
-  GetFileReception as IGetFileReception,
-  GetFileReport,
-  GetFileDiagnoses as IGetFileDiagnoses,
-  PostFileResponse,
-  PostFileReception as IPostFileReception,
-  PutFileReception as IPutFileReception,
-} from "file";
 import { DjangoPaginated } from "state";
 
-export const GetFileReports = createAsyncThunk(
-  "file/GetFileReports",
-  async ({
-    token,
-  }: {
-    token?: string;
-  }): Promise<DjangoPaginated<GetFileReport>> => {
-    const axios = useAxios({ auth: true, token });
-    try {
-      const { data } = await axios.get("/file/file-report/");
-      return data as DjangoPaginated<GetFileReport>;
-    } catch (error) {
-      throw error;
-    }
-  }
-);
+// Import only the types we need
+import {
+  GetFile,
+  PostFile as IPostFile,
+  PostFileResponse,
+  PutFile as IPutFile,
+  AssignFile as IAssignFile,
+} from "file";
 
-export const GetFileReception = createAsyncThunk(
-  "file/GetFileReception",
+/**
+ * Fetch a paginated list of all Files.
+ * Optionally accept search and page query parameters.
+ */
+export const GetFiles = createAsyncThunk(
+  "file/GetFiles",
   async ({
     token,
-    name,
+    search,
     page,
   }: {
     token?: string;
-    name?: string;
+    search?: string;
     page?: number;
-  }): Promise<DjangoPaginated<IGetFileReception>> => {
+  }): Promise<DjangoPaginated<GetFile>> => {
     const axios = useAxios({ auth: true, token });
     try {
-      const route = "/file/file-reception/";
-      const prams = new URLSearchParams();
-      if (name) prams.append("search", name);
-      if (page) prams.append("page", page.toString());
-      const { data } = await axios.get(`${route}?${prams.toString()}`);
-      return data as DjangoPaginated<IGetFileReception>;
-    } catch (error) {
-      throw error;
-    }
-  }
-);
-export const GetFileReceptionByid = createAsyncThunk(
-  "file/GetFileReceptionByid",
-  async ({
-    token,
-    id,
-  }: {
-    token?: string;
-    id: number;
-  }): Promise<IGetFileReception> => {
-    const axios = useAxios({ auth: true, token });
-    try {
-      const route = "/file/file-reception/";
-      const { data } = await axios.get(`${route}${id}`);
-      return data as IGetFileReception;
+      const params = new URLSearchParams();
+      if (search) params.append("search", search);
+      if (page) params.append("page", page.toString());
+
+      const { data } = await axios.get(`/file/api/files?${params.toString()}`);
+      return data as DjangoPaginated<GetFile>;
     } catch (error) {
       throw error;
     }
   }
 );
 
-export const GetFileDiagnoses = createAsyncThunk(
-  "file/GetFileDiagnoses",
-  async ({
-    token,
-  }: {
-    token?: string;
-  }): Promise<DjangoPaginated<IGetFileDiagnoses>> => {
+/**
+ * Fetch detail for a specific File by ID.
+ */
+export const GetFileById = createAsyncThunk(
+  "file/GetFileById",
+  async ({ token, id }: { token?: string; id: number }): Promise<GetFile> => {
     const axios = useAxios({ auth: true, token });
     try {
-      const { data } = await axios.get("/file/file-diagnosis/");
-      return data as DjangoPaginated<IGetFileDiagnoses>;
+      const { data } = await axios.get(`/file/api/files/${id}/`);
+      return data as GetFile;
     } catch (error) {
       throw error;
     }
   }
 );
 
-export const PostFileReception = createAsyncThunk(
-  "file/PostFileReception",
+/**
+ * Create a new File with patient/clinicData/samples data.
+ */
+export const PostFile = createAsyncThunk(
+  "file/PostFile",
   async ({
     token,
-    postreq,
+    body,
   }: {
     token?: string;
-    postreq: IPostFileReception;
+    body: IPostFile;
   }): Promise<PostFileResponse> => {
     const axios = useAxios({ auth: true, token });
     try {
-      const { data } = await axios.post("/file/file-reception/", postreq);
+      const { data } = await axios.post("/file/api/files/", body);
       return data as PostFileResponse;
     } catch (error) {
       throw error;
@@ -107,24 +78,45 @@ export const PostFileReception = createAsyncThunk(
   }
 );
 
-export const PutFileReception = createAsyncThunk(
-  "file/PutFileReception",
+/**
+ * Update (PUT) an existing File by ID.
+ */
+export const PutFile = createAsyncThunk(
+  "file/PutFile",
   async ({
     token,
-    postreq,
+    body,
   }: {
     token?: string;
-    postreq: IPutFileReception;
-  }): Promise<IGetFileReception> => {
+    body: IPutFile;
+  }): Promise<GetFile> => {
     const axios = useAxios({ auth: true, token });
     try {
-      const { data } = await axios.put(
-        `/file/file-reception/${postreq.id}/`,
-        postreq
-      );
-      return data as IGetFileReception;
+      const { id } = body;
+      const { data } = await axios.put(`/file/api/files/${id}/`, body);
+      return data as GetFile;
     } catch (error) {
       console.log(error);
+      throw error;
+    }
+  }
+);
+
+export const AssignFile = createAsyncThunk(
+  "file/AssignFile",
+  async ({
+    token,
+    body,
+  }: {
+    token?: string;
+    body: IAssignFile;
+  }): Promise<GetFile> => {
+    const axios = useAxios({ auth: true, token });
+    try {
+      const { id } = body;
+      const { data } = await axios.patch(`/file/api/files/${id}/assign/`, body);
+      return data as GetFile;
+    } catch (error) {
       throw error;
     }
   }

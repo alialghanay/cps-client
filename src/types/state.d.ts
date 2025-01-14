@@ -10,38 +10,44 @@ declare module "state" {
     GetSubOrgan,
     GetTumor,
   } from "management";
-  import { GetFileDiagnoses, GetFileReception, GetFileReport } from "file";
-  type DjangoError = {
+  import { GetFile, PostFileResponse } from "file";
+
+  /** Shared error formats from Django */
+  export type DjangoError = {
     [field: string]: string[];
     nonFieldErrors?: string[];
   };
 
-  type DjangoMessageResponse = {
+  export type DjangoMessageResponse = {
     detail: string;
   };
 
-  interface DjangoPaginated<T> {
+  export interface DjangoPaginated<T> {
     count: number;
     next: string | null;
     previous: string | null;
     results: T[];
   }
 
-  // states
-  interface State {
+  /** Base interface for loading/error states */
+  export interface State {
     isLoading: boolean;
     Error: string | null;
   }
 
-  interface UserState extends State {
+  /** UserSlice State */
+  export interface UserState extends State {
     forgetPassword: ForgetPassword | null;
     doctors: DjangoPaginated<GetDoctor> | null;
     doctor: GetDoctor | null;
     employees: DjangoPaginated<GetEmployee> | null;
     employee: GetEmployee | null;
+    dataEntryList: INames[];
+    shoList: INames[];
   }
 
-  interface ManagementState extends State {
+  /** ManagementSlice State */
+  export interface ManagementState extends State {
     medcalFacilities: DjangoPaginated<GetMedicalFacility> | null;
     medcalFacilityNames: INames[];
     departmentsNames: INames[];
@@ -51,18 +57,23 @@ declare module "state" {
     nationalities: GetNationality[] | null;
     cytologies: DjangoPaginated<GetCytology> | null;
     subOrgans: DjangoPaginated<GetSubOrgan> | null;
-    tumors: DjangoPaginated<GetTumor> | null;
+    tumors: INames[];
   }
 
-  interface FileState extends State {
-    reports: DjangoPaginated<GetFileReport> | null;
-    receptionFiles: DjangoPaginated<GetFileReception> | null;
-    receptionFile: GetFileReception | null;
-    diagnosesFiles: DjangoPaginated<GetFileDiagnoses> | null;
-    postReceptionResponse: PostFileResponse | null;
+  /**
+   * Updated FileSlice State
+   * - `files`: standard list of File objects
+   * - `file`: single item for detail view
+   * - `postFileResponse`: newly created file response
+   */
+  export interface FileState extends State {
+    files: DjangoPaginated<GetFile> | null;
+    file: GetFile | null;
+    postFileResponse: PostFileResponse | null;
   }
 
-  interface UiState {
+  /** UI Slice State */
+  export interface UiState {
     search?: string;
     isDialogOpen: boolean;
   }

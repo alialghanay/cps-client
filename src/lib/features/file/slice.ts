@@ -1,23 +1,14 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { FileState } from "state";
-import {
-  GetFileDiagnoses,
-  GetFileReception,
-  GetFileReports,
-  PostFileReception,
-  GetFileReceptionByid,
-  PutFileReception,
-} from "./action";
+import { GetFiles, GetFileById, PostFile, PutFile, AssignFile } from "./action";
 import { toast } from "sonner";
 
 const initialState: FileState = {
   isLoading: false,
   Error: null,
-  reports: null,
-  receptionFiles: null,
-  receptionFile: null,
-  diagnosesFiles: null,
-  postReceptionResponse: null,
+  file: null,
+  files: null,
+  postFileResponse: null,
 };
 
 const fileSlice = createSlice({
@@ -28,111 +19,99 @@ const fileSlice = createSlice({
       state.Error = null;
     },
     clearPostReceptionResponse: (state) => {
-      state.postReceptionResponse = null;
+      state.file = null;
+    },
+    setFile: (state, action) => {
+      state.file = action.payload;
+    },
+    clearFile: (state) => {
+      state.file = null;
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(GetFileReports.pending, (state) => {
+    builder.addCase(GetFiles.pending, (state) => {
       state.isLoading = true;
-      toast.loading("جاري تحميل التقارير");
+      toast.loading("جاري تحميل الملفات");
       state.Error = null;
     });
-    builder.addCase(GetFileReports.fulfilled, (state, action) => {
+    builder.addCase(GetFiles.fulfilled, (state, action) => {
       state.isLoading = false;
       toast.dismiss();
-      toast.success("تم تحميل التقارير بنجاح");
-      state.reports = action.payload;
+      toast.success("تم تحميل الملفات بنجاح");
+      state.files = action.payload;
     });
-    builder.addCase(GetFileReports.rejected, (state, action) => {
+    builder.addCase(GetFiles.rejected, (state, action) => {
       const error = action.error.message || "حدث خطأ ما";
       state.isLoading = false;
       toast.dismiss();
       toast.error(error);
       state.Error = error;
     });
-    builder.addCase(GetFileReception.pending, (state) => {
+    builder.addCase(GetFileById.pending, (state) => {
       state.isLoading = true;
-      toast.loading("جاري تحميل ملفات الاستقبال");
+      toast.loading("جاري تحميل الملف");
       state.Error = null;
     });
-    builder.addCase(GetFileReception.fulfilled, (state, action) => {
+    builder.addCase(GetFileById.fulfilled, (state, action) => {
       state.isLoading = false;
       toast.dismiss();
-      toast.success("تم تحميل ملفات الاستقبال بنجاح");
-      state.receptionFiles = action.payload;
+      toast.success("تم تحميل الملف بنجاح");
+      state.file = action.payload;
     });
-    builder.addCase(GetFileReception.rejected, (state, action) => {
+    builder.addCase(GetFileById.rejected, (state, action) => {
       const error = action.error.message || "حدث خطأ ما";
       state.isLoading = false;
       toast.dismiss();
       toast.error(error);
       state.Error = error;
     });
-    builder.addCase(GetFileReceptionByid.pending, (state) => {
+    builder.addCase(PostFile.pending, (state) => {
       state.isLoading = true;
-      toast.loading("جاري تحميل ملف الاستقبال");
+      toast.loading("جاري إنشاء الملف");
       state.Error = null;
     });
-    builder.addCase(GetFileReceptionByid.fulfilled, (state, action) => {
+    builder.addCase(PostFile.fulfilled, (state, action) => {
       state.isLoading = false;
       toast.dismiss();
-      toast.success("تم تحميل ملف الاستقبال بنجاح");
-      state.receptionFile = action.payload;
+      toast.success("تم إنشاء الملف بنجاح");
+      state.postFileResponse = action.payload;
     });
-    builder.addCase(GetFileReceptionByid.rejected, (state, action) => {
+    builder.addCase(PostFile.rejected, (state, action) => {
       const error = action.error.message || "حدث خطأ ما";
       state.isLoading = false;
       toast.dismiss();
       toast.error(error);
       state.Error = error;
     });
-    builder.addCase(GetFileDiagnoses.pending, (state) => {
+    builder.addCase(PutFile.pending, (state) => {
       state.isLoading = true;
-      toast.loading("جاري تحميل ملفات التشخيص");
+      toast.loading("جاري تحديث الملف");
       state.Error = null;
     });
-    builder.addCase(GetFileDiagnoses.fulfilled, (state, action) => {
+    builder.addCase(PutFile.fulfilled, (state, action) => {
       state.isLoading = false;
       toast.dismiss();
-      toast.success("تم تحميل ملفات التشخيص بنجاح");
-      state.diagnosesFiles = action.payload;
+      toast.success("تم تحديث الملف بنجاح");
+      state.file = action.payload;
     });
-    builder.addCase(GetFileDiagnoses.rejected, (state, action) => {
+    builder.addCase(PutFile.rejected, (state, action) => {
       const error = action.error.message || "حدث خطأ ما";
       state.isLoading = false;
       toast.dismiss();
       toast.error(error);
       state.Error = error;
     });
-    builder.addCase(PostFileReception.pending, (state) => {
+    builder.addCase(AssignFile.pending, (state) => {
       state.isLoading = true;
-      toast.loading("جاري إضافة ملف استقبال");
+      toast.loading("جاري تعيين الملف");
       state.Error = null;
     });
-    builder.addCase(PostFileReception.fulfilled, (state, action) => {
+    builder.addCase(AssignFile.fulfilled, (state) => {
       state.isLoading = false;
       toast.dismiss();
-      toast.success("تم إضافة ملف الاستقبال بنجاح");
-      state.postReceptionResponse = action.payload;
+      toast.success("تم تعيين الملف بنجاح");
     });
-    builder.addCase(PostFileReception.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
-    builder.addCase(PutFileReception.pending, (state) => {
-      state.isLoading = true;
-      toast.loading("جاري تعديل ملف الاستقبال");
-      state.Error = null;
-    });
-    builder.addCase(PutFileReception.fulfilled, (state) => {
-      state.isLoading = false;
-      toast.dismiss();
-      toast.success("تم تعديل ملف الاستقبال بنجاح");
-    });
-    builder.addCase(PutFileReception.rejected, (state, action) => {
+    builder.addCase(AssignFile.rejected, (state, action) => {
       const error = action.error.message || "حدث خطأ ما";
       state.isLoading = false;
       toast.dismiss();
@@ -142,5 +121,6 @@ const fileSlice = createSlice({
   },
 });
 
-export const { clearError, clearPostReceptionResponse } = fileSlice.actions;
+export const { clearError, clearPostReceptionResponse, setFile, clearFile } =
+  fileSlice.actions;
 export default fileSlice.reducer;

@@ -18,10 +18,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Printer, Trash } from "lucide-react";
 import formSchema from "./schema";
-import { PostFileReception } from "@/lib/features/file/action";
-import { PostFileReception as IPostFileReception, SampleType } from "file";
+import { PostFile } from "@/lib/features/file/action";
+import { PostFile as IPostFile, SampleType } from "file";
 import nameSpliter from "@/hooks/name-spliter";
-import { PDFDownloadLink, PDFViewer } from "@react-pdf/renderer";
+import { PDFDownloadLink } from "@react-pdf/renderer";
 import Receipt from "./receipt";
 import { useRouter } from "next/navigation";
 import { closeDialog } from "@/lib/features/ui/slice";
@@ -30,7 +30,7 @@ const AddFile = () => {
   const dispatch = useAppDispatch();
   const { data } = useSession();
   const [sampleCount, setSampleCount] = useState(1);
-  const { postReceptionResponse } = useAppSelector((state) => state.file);
+  const { postFileResponse } = useAppSelector((state) => state.file);
   const { isDialogOpen } = useAppSelector((state) => state.ui);
   const router = useRouter();
   const methods = useForm<z.infer<typeof formSchema>>({
@@ -70,7 +70,7 @@ const AddFile = () => {
     const { firstName, middleName, lastName } = nameSpliter(
       values.patient.fullNameInEnglish ?? values.patient.fullNameInArabic
     );
-    const postreq: IPostFileReception = {
+    const body: IPostFile = {
       clinicData: values.clinicData,
       patient: {
         ...values.patient,
@@ -86,7 +86,7 @@ const AddFile = () => {
         })),
       ],
     };
-    dispatch(PostFileReception({ postreq, token: data?.user.access }));
+    dispatch(PostFile({ body, token: data?.user.access }));
   };
   useEffect(() => {
     if (!isDialogOpen) {
@@ -143,9 +143,9 @@ const AddFile = () => {
           <SampleForm key={i} sampleIndex={i} token={data?.user.access} />
         ))}
         <div className="flex justify-end items-center">
-          {postReceptionResponse ? (
+          {postFileResponse ? (
             <PDFDownloadLink
-              document={<Receipt data={postReceptionResponse} />}
+              document={<Receipt data={postFileResponse} />}
               fileName="report.pdf"
             >
               <Button

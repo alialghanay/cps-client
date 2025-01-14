@@ -1,7 +1,7 @@
 import { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import axios from "axios";
-const authUrl = `${process.env.NEXT_PUBLIC_API_URL}/auth/token/`;
+const authUrl = `${process.env.NEXT_PUBLIC_API_URL}/auth/login/`;
 export const authOptions: AuthOptions = {
   providers: [
     CredentialsProvider({

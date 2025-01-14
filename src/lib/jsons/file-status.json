@@ -4,6 +4,10 @@
     "value": "pending"
   },
   {
+    "label": "جاري الفحص",
+    "value": "assigned"
+  },
+  {
     "label": "يحتاج المراجعة",
     "value": "waiting_approval"
   },
