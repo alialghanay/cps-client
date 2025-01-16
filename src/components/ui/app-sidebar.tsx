@@ -37,7 +37,6 @@ export function AppSidebar() {
   const { data } = useSession();
   const [userType, setUserType] = useState<IUserType>();
   useEffect(() => {
-    console.log(data);
     if (data) {
       setUserType(data.user.userType);
     }
@@ -122,6 +121,27 @@ export function AppSidebar() {
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>الأدوات</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {sides.tools.map((item: side) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      variant={"default"}
+                      asChild
+                      isActive={item.url === pathname}
+                    >
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
           <SidebarMenu className="mb-4">
@@ -176,6 +196,27 @@ export function AppSidebar() {
                   );
                 }
               })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>الأدوات</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {sides.tools.map((item: side) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    variant={"default"}
+                    asChild
+                    isActive={item.url === pathname}
+                  >
+                    <a href={item.url}>
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

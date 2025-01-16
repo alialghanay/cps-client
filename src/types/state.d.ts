@@ -1,4 +1,10 @@
 declare module "state" {
+  import {
+    GetTumorDistribution,
+    GetFilesCreatedOverTime,
+    GetSampleTypeAnalysis,
+    GetStatusDistribution,
+  } from "analysis";
   import { INames } from "ui";
   import { ForgetPassword, GetDoctor, GetEmployee } from "next-auth";
   import {
@@ -70,6 +76,19 @@ declare module "state" {
     files: DjangoPaginated<GetFile> | null;
     file: GetFile | null;
     postFileResponse: PostFileResponse | null;
+    reportResponse: string | null;
+  }
+
+  /**
+   * AnalysisSlice State
+   */
+
+  export interface AnalysisState extends State {
+    tumorDistribution: GetChart[];
+    sampleTypeAnalysis: GetChart[];
+    statusDistribution: GetChart[];
+    filesCreatedOverTime: GetChart[];
+    speechText: string;
   }
 
   /** UI Slice State */

@@ -19,7 +19,7 @@ import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Trash } from "lucide-react";
 import formSchema from "./schema";
 import { PutFile } from "@/lib/features/file/action";
-import { PutFile as IPutFile, SampleType } from "file";
+import { GetSample, PutFile as IPutFile, SampleType } from "file";
 import nameSpliter from "@/hooks/name-spliter";
 import { useParams, useRouter } from "next/navigation";
 
@@ -47,6 +47,7 @@ const EditFile = () => {
     const { firstName, middleName, lastName } = nameSpliter(
       values.patient.fullNameInEnglish ?? values.patient.fullNameInArabic
     );
+    const samples = values.samples.filter((_, i) => i < sampleCount);
     const body: IPutFile = {
       id: file?.id ?? 0,
       clinicData: {
@@ -61,7 +62,7 @@ const EditFile = () => {
         id: file?.patient.id ?? 0,
       },
       sample: [
-        ...values.samples.map((sample, i) => ({
+        ...samples.map((sample, i) => ({
           ...sample,
           sampleType: sample.sampleType as SampleType,
           image: null,
@@ -120,6 +121,20 @@ const EditFile = () => {
     },
   });
 
+  const handleSampleDelete = (sampleIndex: number) => {
+    if (sampleCount > 1) {
+      setSampleCount(sampleCount - 1);
+      methods.setValue(
+        "samples",
+        methods.getValues("samples").filter((_, i) => i !== sampleIndex)
+      );
+    }
+  };
+
+  const hanldeAddSample = () => {
+    setSampleCount(sampleCount + 1);
+  };
+
   return (
     <FormProvider {...methods}>
       <div className="flex justify-between items-center p-6">
@@ -153,7 +168,7 @@ const EditFile = () => {
               className="mb-4"
               variant="secondary"
               size={"icon"}
-              onClick={() => setSampleCount(sampleCount + 1)}
+              onClick={() => hanldeAddSample()}
             >
               <PlusIcon size={24} />
             </Button>
@@ -161,7 +176,7 @@ const EditFile = () => {
               className="mb-4"
               variant="destructive"
               size={"icon"}
-              onClick={() => sampleCount > 1 && setSampleCount(sampleCount - 1)}
+              onClick={() => handleSampleDelete(sampleCount - 1)}
               disabled={sampleCount === 1}
             >
               <Trash size={24} />

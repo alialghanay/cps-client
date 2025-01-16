@@ -44,8 +44,8 @@ const AddFile = () => {
         address: "",
         phoneNumber: "",
         email: "",
-        nationalId: "",
-        passportNumber: "",
+        nationalId: undefined,
+        passportNumber: undefined,
       },
       clinicData: {
         hbvStatus: false,
@@ -70,6 +70,7 @@ const AddFile = () => {
     const { firstName, middleName, lastName } = nameSpliter(
       values.patient.fullNameInEnglish ?? values.patient.fullNameInArabic
     );
+    const samples = values.samples.filter((_, i) => i < sampleCount);
     const body: IPostFile = {
       clinicData: values.clinicData,
       patient: {
@@ -79,7 +80,7 @@ const AddFile = () => {
         lastName,
       },
       sample: [
-        ...values.samples.map((sample) => ({
+        ...samples.map((sample) => ({
           ...sample,
           sampleType: sample.sampleType as SampleType,
           image: null,
@@ -93,6 +94,20 @@ const AddFile = () => {
       router.back();
     }
   }, [isDialogOpen, router]);
+
+  const handleSampleDelete = (sampleIndex: number) => {
+    if (sampleCount > 1) {
+      setSampleCount(sampleCount - 1);
+      methods.setValue(
+        "samples",
+        methods.getValues("samples").filter((_, i) => i !== sampleIndex)
+      );
+    }
+  };
+
+  const hanldeAddSample = () => {
+    setSampleCount(sampleCount + 1);
+  };
   return (
     <FormProvider {...methods}>
       <div className="flex justify-between items-center p-6">
@@ -124,7 +139,7 @@ const AddFile = () => {
               className="mb-4"
               variant="secondary"
               size={"icon"}
-              onClick={() => setSampleCount(sampleCount + 1)}
+              onClick={() => hanldeAddSample()}
             >
               <PlusIcon size={24} />
             </Button>
@@ -132,7 +147,7 @@ const AddFile = () => {
               className="mb-4"
               variant="destructive"
               size={"icon"}
-              onClick={() => sampleCount > 1 && setSampleCount(sampleCount - 1)}
+              onClick={() => handleSampleDelete(sampleCount - 1)}
               disabled={sampleCount === 1}
             >
               <Trash size={24} />

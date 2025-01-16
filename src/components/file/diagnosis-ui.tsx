@@ -8,19 +8,23 @@ import { GetFile } from "file";
 import { GetFileById, GetFiles } from "@/lib/features/file/action";
 import fileStatus from "@/lib/jsons/file-status.json";
 import { useRouter } from "next/navigation";
+import DialogUi from "../ui/general-dialog/dialog";
+import ApproveFile from "./diagnosis/approval";
+const allowedUserTypes = ["admin", "specialist", "consultant"];
 
 const DiagnosisUi = () => {
   const { data } = useSession();
-  const { files } = useAppSelector((state) => state.file);
+  const { files, file } = useAppSelector((state) => state.file);
   const { isDialogOpen, search } = useAppSelector((state) => state.ui);
   const dispatch = useAppDispatch();
   const [page, setPage] = useState<number>();
   const router = useRouter();
+  const [approveFile, setApproveFile] = useState<boolean>(false);
 
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;
-    dispatch(GetFiles({ token }));
+    dispatch(GetFiles({ token, search, page }));
   }, [dispatch, data, search, page, isDialogOpen]);
 
   interface IColumn extends GetFile {
@@ -94,6 +98,13 @@ const DiagnosisUi = () => {
             }
           }}
           events={{
+            onView(item) {
+              dispatch(
+                GetFileById({ token: data?.user.access, id: item.id })
+              ).then((res) => {
+                res.meta.requestStatus === "fulfilled" && setApproveFile(true);
+              });
+            },
             onEdit(item) {
               dispatch(
                 GetFileById({ token: data?.user.access, id: item.id })
@@ -106,6 +117,22 @@ const DiagnosisUi = () => {
         />
       ) : (
         <CPSTable columns={columns} data={[]} />
+      )}
+      {file && (
+        <DialogUi
+          title={`رقم الملف: ${file.fileNo}`}
+          description={`تم انشائه بواسطة: ${file.createdBy.username} في
+        ${new Date(file.createdAt).toLocaleDateString()}`}
+          open={approveFile}
+          onOpenChange={setApproveFile}
+        >
+          <ApproveFile
+            token={data?.user.access}
+            setOpened={setApproveFile}
+            file={file}
+            userType={data?.user.userType}
+          />
+        </DialogUi>
       )}
     </div>
   );

@@ -87,7 +87,7 @@ const DiagnosisForm = () => {
       />
       <FormField
         control={control}
-        name="diagnosis.toummorType"
+        name="diagnosis.tumorType"
         render={({ field }) => (
           <FormItem>
             <FormLabel className="text-left">Tumor Type :</FormLabel>

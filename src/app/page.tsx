@@ -1,4 +1,4 @@
-import HomeUi from "@/components/file/home-ui";
+import HomeUi from "@/components/home-ui";
 import PageContiner from "@/components/ui/page-continer";
 
 export default function Home() {

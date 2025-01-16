@@ -20,7 +20,7 @@ import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Trash } from "lucide-react";
 import formSchema from "./schema";
 import { PutFile } from "@/lib/features/file/action";
-import { PutFile as IPutFile, SampleType } from "file";
+import { GetSample, PutFile as IPutFile, SampleType } from "file";
 import nameSpliter from "@/hooks/name-spliter";
 import { useParams, useRouter } from "next/navigation";
 import DiagnosisForm from "../forms/diagnosis";
@@ -31,6 +31,7 @@ const EditFile = () => {
   const { id } = useParams();
   const { Error, isLoading, file } = useAppSelector((state) => state.file);
   const [sampleCount, setSampleCount] = useState(1);
+
   const router = useRouter();
   useEffect(() => {
     const token = data?.user.access;
@@ -51,6 +52,7 @@ const EditFile = () => {
     const { firstName, middleName, lastName } = nameSpliter(
       values.patient.fullNameInEnglish ?? values.patient.fullNameInArabic
     );
+    const samples = values.samples.filter((_, i) => i < sampleCount);
     const body: IPutFile = {
       id: file?.id ?? 0,
       clinicData: {
@@ -65,7 +67,7 @@ const EditFile = () => {
         id: file?.patient.id ?? 0,
       },
       sample: [
-        ...values.samples.map((sample, i) => ({
+        ...samples.map((sample, i) => ({
           ...sample,
           sampleType: sample.sampleType as SampleType,
           image: null,
@@ -120,22 +122,45 @@ const EditFile = () => {
         medicalFacility: file?.clinicData.medicalFacility ?? undefined,
         department: file?.clinicData.department ?? undefined,
       },
-      samples:
-        file?.sample.map((sample) => ({
-          sampleType: sample.sampleType,
-          specimen: sample.specimen,
-          sampleDate: sample.sampleDate,
-          sampleSource: sample.sampleSource,
-          image: null,
-        })) ?? [],
+      samples: file?.sample.map((sample) => ({
+        id: sample.id ?? undefined,
+        sampleType: sample.sampleType,
+        specimen: sample.specimen,
+        sampleDate: sample.sampleDate,
+        sampleSource: sample.sampleSource,
+        image: null,
+      })) ?? [
+        {
+          id: undefined,
+          sampleType: "",
+          specimen: "",
+          sampleDate: new Date().toISOString().split("T")[0],
+          sampleSource: undefined,
+        },
+      ],
       diagnosis: {
+        macroscopic: file?.diagnosis?.macroscopic ?? "",
         microscopic: file?.diagnosis?.microscopic ?? "",
         diagnosis: file?.diagnosis?.diagnosis ?? "",
         reserve: file?.diagnosis?.reserve ?? false,
-        toummorType: file?.diagnosis?.toummorType ?? undefined,
+        tumorType: file?.diagnosis?.tumorType ?? undefined,
       },
     },
   });
+
+  const handleSampleDelete = (sampleIndex: number) => {
+    if (sampleCount > 1) {
+      setSampleCount(sampleCount - 1);
+      methods.setValue(
+        "samples",
+        methods.getValues("samples").filter((_, i) => i !== sampleIndex)
+      );
+    }
+  };
+
+  const hanldeAddSample = () => {
+    setSampleCount(sampleCount + 1);
+  };
 
   return (
     <FormProvider {...methods}>
@@ -170,7 +195,7 @@ const EditFile = () => {
               className="mb-4"
               variant="secondary"
               size={"icon"}
-              onClick={() => setSampleCount(sampleCount + 1)}
+              onClick={() => hanldeAddSample()}
             >
               <PlusIcon size={24} />
             </Button>
@@ -178,7 +203,7 @@ const EditFile = () => {
               className="mb-4"
               variant="destructive"
               size={"icon"}
-              onClick={() => sampleCount > 1 && setSampleCount(sampleCount - 1)}
+              onClick={() => handleSampleDelete(sampleCount - 1)}
               disabled={sampleCount === 1}
             >
               <Trash size={24} />

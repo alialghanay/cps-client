@@ -47,17 +47,33 @@ const SampleForm = ({ sampleIndex, token }: SampleProps) => {
   }, [token, sampleIndex, dispatch, sampleType]);
 
   useEffect(() => {
-    const { unsubscribe } = watch((value) => {
-      setSampleType(value.samples[sampleIndex].sampleType);
+    const subscription = watch((value) => {
+      const sample = value.samples?.[sampleIndex];
+      if (sample?.sampleType) {
+        setSampleType(sample.sampleType);
+      }
     });
-    return () => unsubscribe();
-  }, [watch]);
+    return () => subscription.unsubscribe();
+  }, [watch, sampleIndex]);
 
   return (
     <form className="my-2 space-y-8 grid grid-cols-2 md:grid-cols-3 gap-4">
       <h1 className="text-primary text-2xl font-bold col-span-2 md:col-span-3">
         {sampleIndex + 1}.
       </h1>
+      <FormField
+        control={control}
+        name={`samples.${sampleIndex}.id`}
+        render={({ field }) => (
+          <FormItem hidden>
+            <FormLabel>id</FormLabel>
+            <FormControl>
+              <Input {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
       <FormField
         control={control}
         name={`samples.${sampleIndex}.sampleType`}

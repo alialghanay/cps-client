@@ -1,6 +1,6 @@
 import useAxios from "@/hooks/use-axios";
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { DjangoPaginated } from "state";
+import { DjangoMessageResponse, DjangoPaginated } from "state";
 
 // Import only the types we need
 import {
@@ -9,6 +9,7 @@ import {
   PostFileResponse,
   PutFile as IPutFile,
   AssignFile as IAssignFile,
+  ApproveFile as IApproveFile,
 } from "file";
 
 /**
@@ -73,6 +74,7 @@ export const PostFile = createAsyncThunk(
       const { data } = await axios.post("/file/api/files/", body);
       return data as PostFileResponse;
     } catch (error) {
+      console.log(error);
       throw error;
     }
   }
@@ -117,6 +119,76 @@ export const AssignFile = createAsyncThunk(
       const { data } = await axios.patch(`/file/api/files/${id}/assign/`, body);
       return data as GetFile;
     } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const ApproveFile = createAsyncThunk(
+  "file/ApproveFile",
+  async ({
+    token,
+    body,
+  }: {
+    token?: string;
+    body: IApproveFile;
+  }): Promise<DjangoMessageResponse> => {
+    const axios = useAxios({ auth: true, token });
+    try {
+      const { id } = body;
+      const { data } = await axios.patch(
+        `/file/api/files/${id}/approve-diagnosis/`,
+        body
+      );
+      return data as DjangoMessageResponse;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+);
+
+export const GetReports = createAsyncThunk(
+  "file/GetReports",
+  async ({
+    token,
+    search,
+    page,
+  }: {
+    token?: string;
+    search?: string;
+    page?: number;
+  }): Promise<DjangoPaginated<GetFile>> => {
+    const axios = useAxios({ auth: true, token });
+    try {
+      const params = new URLSearchParams();
+      if (search) params.append("search", search);
+      if (page) params.append("page", page.toString());
+
+      const { data } = await axios.get(
+        `/file/api/reports?${params.toString()}`
+      );
+      return data as DjangoPaginated<GetFile>;
+    } catch (error) {
+      throw error;
+    }
+  }
+);
+
+export const GetGeneratePdf = createAsyncThunk(
+  "file/GetGeneratePdf",
+  async ({ token, id }: { token?: string; id: number }): Promise<Blob> => {
+    const axios = useAxios({ auth: true, token });
+    try {
+      const response = await axios.get(
+        `/file/api/reports/${id}/generate-pdf/`,
+        {
+          responseType: "blob",
+        }
+      );
+      return response.data;
+    } catch (error) {
+      console.error(error);
       throw error;
     }
   }

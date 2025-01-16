@@ -1,5 +1,7 @@
 declare module "ui" {
+  import { ChartConfig } from "@/components/ui/chart";
   import { ReactElement, ReactNode } from "react";
+  import { ChartData, ColorFulChartData } from "analysis";
 
   // sides
   type side<T = any> = {
@@ -23,6 +25,7 @@ declare module "ui" {
 
   interface ISides {
     sides: Array<side | sideSubMenu>;
+    tools: Array<side>;
   }
 
   // table
@@ -84,5 +87,16 @@ declare module "ui" {
   interface INames {
     id: number;
     name: string;
+  }
+
+  interface ChartProps<T = ChartData> {
+    title: string;
+    description: string;
+    trend?: string;
+    footer: string;
+    dataKey?: string;
+    nameKey?: string;
+    chartData: T[];
+    chartConfig: ChartConfig;
   }
 }

@@ -132,7 +132,7 @@ declare module "file" {
     timestamp: string;
     isApproved: boolean;
     diagnosis: string;
-    toummorType: number; // FK to a Tumor
+    tumorType: number; // FK to a Tumor
   }
 
   interface PostDiagnoses {
@@ -141,7 +141,7 @@ declare module "file" {
     reserve: boolean;
     diagnosis: string;
     isApproved: boolean;
-    toummorType: number;
+    tumorType: number;
   }
 
   interface PutDiagnoses {
@@ -151,7 +151,7 @@ declare module "file" {
     reserve: boolean;
     diagnosis: string;
     isApproved: boolean;
-    toummorType: number;
+    tumorType: number;
   }
 
   interface PatchDiagnoses {
@@ -161,7 +161,7 @@ declare module "file" {
     reserve?: boolean;
     diagnosis?: string;
     isApproved?: boolean;
-    toummorType?: number;
+    tumorType?: number;
   }
 
   interface DeleteDiagnoses {
@@ -237,5 +237,10 @@ declare module "file" {
     id: number;
     shoId?: number;
     dataEntryId?: number;
+  }
+
+  interface ApproveFile {
+    id: number;
+    isApproved: boolean;
   }
 }

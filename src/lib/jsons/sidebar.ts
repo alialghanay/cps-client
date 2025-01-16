@@ -1,4 +1,10 @@
-import { ChartBar, ClipboardList, ClipboardPlus, User } from "lucide-react";
+import {
+  ChartBar,
+  ClipboardList,
+  ClipboardPlus,
+  Mic,
+  User,
+} from "lucide-react";
 import { ISides } from "ui";
 
 const sides: ISides = {
@@ -35,6 +41,13 @@ const sides: ISides = {
       title: "التشخيص",
       url: "/diagnosis",
       icon: ClipboardPlus,
+    },
+  ],
+  tools: [
+    {
+      title: "تحويل الصوت إلى نص",
+      url: "/speech-recognition",
+      icon: Mic,
     },
   ],
 };

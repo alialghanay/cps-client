@@ -113,6 +113,7 @@ const formSchema = z.object({
   }),
   samples: z.array(
     z.object({
+      id: z.number().optional(),
       sampleSource: z.number({
         required_error: "يجب أن تختار مصدر العينة.",
         invalid_type_error: "مصدر العينة الذي اخترته غير صالح!.",
@@ -149,7 +150,7 @@ const formSchema = z.object({
       required_error: "يجب أن تدخل التشخيص.",
       invalid_type_error: "يجب أن يكون التشخيص نصًا.",
     }),
-    toummorType: z.number({
+    tumorType: z.number({
       required_error: "يجب أن تختار نوع الورم.",
       invalid_type_error: "نوع الورم الذي اخترته غير صالح!.",
     }),
