@@ -22,7 +22,7 @@ const sides: ISides = {
           url: "/management/doctors",
         },
         {
-          title: "العيادات والمستشفيات",
+          title: "المرفق الطبية",
           url: "/management/medical-facilities",
         },
         {

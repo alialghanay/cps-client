@@ -106,18 +106,6 @@ const Receipt = ({ data }: ReceiptProps) => {
           <Text style={styles.value}>{data.clinicData.histroy}</Text>
           <Text style={styles.label}>الطبيب:</Text>
           <Text style={styles.value}>{data.clinicData.doctor}</Text>
-          <Text style={styles.label}>حالة فيروس HIV:</Text>
-          <Text style={styles.value}>
-            {data.clinicData.hivStatus ? "إيجابي" : "سلبي"}
-          </Text>
-          <Text style={styles.label}>حالة فيروس HCV:</Text>
-          <Text style={styles.value}>
-            {data.clinicData.hcvStatus ? "إيجابي" : "سلبي"}
-          </Text>
-          <Text style={styles.label}>حالة فيروس HBV:</Text>
-          <Text style={styles.value}>
-            {data.clinicData.hbvStatus ? "إيجابي" : "سلبي"}
-          </Text>
         </View>
 
         {/* Sample Information */}

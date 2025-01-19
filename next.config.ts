@@ -7,11 +7,11 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_MEDIA_URL: process.env.NEXT_PUBLIC_MEDIA_URL,
   },
   images: {
-    domains: ["127.0.0.1"],
+    domains: ["192.168.43.54"],
     remotePatterns: [
       {
         protocol: "http",
-        hostname: "127.0.0.1",
+        hostname: "192.168.43.54",
         port: "8000",
         pathname: "/media/**",
       },
