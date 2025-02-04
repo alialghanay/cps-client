@@ -2,94 +2,79 @@ import { isMobilePhone } from "validator";
 import { z } from "zod";
 
 const formSchema = z.object({
-  patient: z
-    .object({
-      fullNameInArabic: z
-        .string({
-          required_error: "يجب أن تدخل الاسم باللغة العربية.",
-          invalid_type_error: "يجب أن يكون الاسم باللغة العربية نصًا.",
-        })
-        .regex(/[\u0600-\u06FF\s]+/, {
-          message: "يجب أن يحتوي الاسم على حروف عربية فقط.",
-        }),
-      fullNameInEnglish: z
-        .string({
-          invalid_type_error: "يجب أن يكون الاسم باللغة الانجليزية نصًا.",
-        })
-        .regex(/^[a-zA-Z\s]+$/, {
-          message: "يجب أن يحتوي الاسم على حروف انجليزية فقط.",
-        })
-        .optional(),
-      motherName: z
-        .string({
-          required_error: "يجب أن تدخل اسم الأم.",
-          invalid_type_error: "يجب أن يكون اسم الأم نصًا.",
-        })
-        .optional(),
-      birthDate: z
-        .string({
-          required_error: "يجب أن تدخل تاريخ الميلاد.",
-          invalid_type_error: "يجب أن يكون تاريخ الميلاد نصًا.",
-        })
-        .refine((value) => !isNaN(new Date(value).getTime()), {
-          message: "يجب أن يكون تاريخ الميلاد صالحًا.",
-        }),
-      gender: z.enum(["male", "female"], {
-        required_error: "يجب أن تختار الجنس.",
-        invalid_type_error: "الجنس الذي اخترته غير صالح!.",
+  patient: z.object({
+    fullNameInArabic: z
+      .string({
+        required_error: "يجب أن تدخل الاسم باللغة العربية.",
+        invalid_type_error: "يجب أن يكون الاسم باللغة العربية نصًا.",
+      })
+      .regex(/[\u0600-\u06FF\s]+/, {
+        message: "يجب أن يحتوي الاسم على حروف عربية فقط.",
       }),
-      nationality: z.number({
-        required_error: "يجب أن تختار الجنسية.",
-        invalid_type_error: "الجنسية التي اخترتها غير صالحة!.",
+    fullNameInEnglish: z
+      .string({
+        invalid_type_error: "يجب أن يكون الاسم باللغة الانجليزية نصًا.",
+      })
+      .regex(/^[a-zA-Z\s]+$/, {
+        message: "يجب أن يحتوي الاسم على حروف انجليزية فقط.",
+      })
+      .optional(),
+    motherName: z
+      .string({
+        required_error: "يجب أن تدخل اسم الأم.",
+        invalid_type_error: "يجب أن يكون اسم الأم نصًا.",
+      })
+      .optional(),
+    birthDate: z
+      .string({
+        required_error: "يجب أن تدخل تاريخ الميلاد.",
+        invalid_type_error: "يجب أن يكون تاريخ الميلاد نصًا.",
+      })
+      .refine((value) => !isNaN(new Date(value).getTime()), {
+        message: "يجب أن يكون تاريخ الميلاد صالحًا.",
       }),
-      city: z.number({
-        required_error: "يجب أن تختار المدينة.",
-        invalid_type_error: "المدينة التي اخترتها غير صالحة!.",
+    gender: z.enum(["male", "female"], {
+      required_error: "يجب أن تختار الجنس.",
+      invalid_type_error: "الجنس الذي اخترته غير صالح!.",
+    }),
+    nationality: z.number({
+      required_error: "يجب أن تختار الجنسية.",
+      invalid_type_error: "الجنسية التي اخترتها غير صالحة!.",
+    }),
+    city: z.number({
+      required_error: "يجب أن تختار المدينة.",
+      invalid_type_error: "المدينة التي اخترتها غير صالحة!.",
+    }),
+    residence: z
+      .number({
+        required_error: "يجب أن تختار الإقامة.",
+        invalid_type_error: "الإقامة التي اخترتها غير صالحة!.",
+      })
+      .optional(),
+    phoneNumber: z
+      .string({
+        required_error: "يجب أن تدخل رقم الهاتف.",
+        invalid_type_error: "يجب أن يكون رقم الهاتف نصًا.",
+      })
+      .refine((value) => isMobilePhone(value), {
+        message: "يجب أن يكون رقم الهاتف صالحًا.",
       }),
-      residence: z
-        .number({
-          required_error: "يجب أن تختار الإقامة.",
-          invalid_type_error: "الإقامة التي اخترتها غير صالحة!.",
-        })
-        .optional(),
-      phoneNumber: z
-        .string({
-          required_error: "يجب أن تدخل رقم الهاتف.",
-          invalid_type_error: "يجب أن يكون رقم الهاتف نصًا.",
-        })
-        .refine((value) => isMobilePhone(value), {
-          message: "يجب أن يكون رقم الهاتف صالحًا.",
-        }),
-      email: z
-        .string({
-          required_error: "يجب أن تدخل البريد الإلكتروني.",
-          invalid_type_error: "يجب أن يكون البريد الإلكتروني نصًا.",
-        })
-        .email({
-          message: "يجب أن يكون البريد الإلكتروني صالحًا.",
-        }),
-      address: z
-        .string({
-          required_error: "يجب أن تدخل العنوان.",
-          invalid_type_error: "يجب أن يكون العنوان نصًا.",
-        })
-        .optional(),
-      nationalId: z.string().optional(),
-      passportNumber: z.string().optional(),
-    })
-    .refine(
-      (data) => {
-        const hasNationalId = data.nationalId?.trim() !== "";
-        if (data.nationalId?.trim().length === 11) return true;
-        const hasPassportNumber = data.passportNumber?.trim() !== "";
-        if (data.passportNumber?.trim().length === 9) return true;
-        return hasNationalId || hasPassportNumber;
-      },
-      {
-        message: "(9 ارقام) يجب أن تدخل رقم الهوية (11 الرقم) أو رقم الجواز.",
-        path: ["nationalId", "passportNumber"],
-      }
-    ),
+    email: z
+      .string({
+        required_error: "يجب أن تدخل البريد الإلكتروني.",
+        invalid_type_error: "يجب أن يكون البريد الإلكتروني نصًا.",
+      })
+      .email({
+        message: "يجب أن يكون البريد الإلكتروني صالحًا.",
+      }),
+    address: z
+      .string({
+        required_error: "يجب أن تدخل العنوان.",
+        invalid_type_error: "يجب أن يكون العنوان نصًا.",
+      })
+      .optional(),
+    idOrPassport: z.string().optional(),
+  }),
   clinicData: z.object({
     histroy: z.string({
       required_error: "يجب أن تدخل التاريخ الطبي.",

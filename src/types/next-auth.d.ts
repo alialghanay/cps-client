@@ -76,7 +76,10 @@ declare module "next-auth" {
     isActive: boolean;
   }
 
-  // doctor
+  /**
+   * Doctor Model
+   */
+
   type DocotorRole = "sho" | "specialist" | "consultant";
 
   interface GetDoctor {
@@ -132,10 +135,12 @@ declare module "next-auth" {
     isActive?: boolean;
   }
 
-  // staff
+  /**
+   * Employee Model
+   */
+
   type EmployeeRole = "admin" | "reception" | "data_entry";
 
-  // employee
   interface GetEmployee {
     id: number;
     lastLogin: string;
@@ -179,7 +184,9 @@ declare module "next-auth" {
     role?: EmployeeRole;
   }
 
-  // patient
+  /**
+   * Patient Model
+   */
 
   type Gender = "male" | "female";
   interface GetPatient {
@@ -210,8 +217,7 @@ declare module "next-auth" {
     gender: Gender;
     birthDate: string;
     nationality: number;
-    nationalId?: string;
-    passportNumber?: string;
+    idOrPassport?: string;
     city: number;
     residence?: number;
     address?: string;
@@ -233,8 +239,7 @@ declare module "next-auth" {
     gender: Gender;
     birthDate: string;
     nationality: number;
-    nationalId?: string;
-    passportNumber?: string;
+    idOrPassport?: string;
     city: number;
     residence?: number;
     address?: string;
@@ -256,8 +261,7 @@ declare module "next-auth" {
     gender?: Gender;
     birthDate?: string;
     nationality?: number;
-    nationalId?: string;
-    passportNumber?: string;
+    idOrPassport?: string;
     city?: number;
     residence?: number;
     address?: string;

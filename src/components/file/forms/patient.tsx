@@ -135,11 +135,7 @@ const PatientForm = () => {
       />
       <FormField
         control={control}
-        name={
-          getValues("patient.nationality") === 10
-            ? "patient.nationalId"
-            : "patient.passportNumber"
-        }
+        name="patient.idOrPassport"
         render={({ field }) => (
           <FormItem>
             <FormLabel>

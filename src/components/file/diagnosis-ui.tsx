@@ -48,7 +48,7 @@ const DiagnosisUi = () => {
   return (
     <div className="flex flex-col gap-4 mt-8">
       <h1 className="text-primary text-2xl font-bold my-4 lg:mr-12">
-        جدول المرضي :
+        جدول تشخيص المرضى :
       </h1>
       {files ? (
         <CPSTable

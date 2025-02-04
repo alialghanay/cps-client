@@ -40,6 +40,8 @@ const AssignFile = ({
     resolver: zodResolver(assignFileSchema),
     defaultValues: {
       id: file.id,
+      dataEntryId: file.assignedDataEntry?.id ?? undefined,
+      shoId: file.assignedSho?.id ?? undefined,
     },
   });
   useEffect(() => {
@@ -118,7 +120,7 @@ const AssignFile = ({
                       value={field.value?.toString() ?? ""}
                       onChange={(t) => field.onChange(parseInt(t))}
                       placeholder="اختر الطبيب"
-                      name="موظف الطبيب"
+                      name="الطبيب"
                     />
                   </FormControl>
                   <FormMessage />

@@ -89,14 +89,7 @@ const EditFile = () => {
         phoneNumber: file?.patient.phoneNumber ?? "",
         email: file?.patient.email ?? "",
         nationality: file?.patient.nationality ?? undefined,
-        nationalId:
-          file?.patient.nationality === 10
-            ? file?.patient.idOrPassport
-            : undefined,
-        passportNumber:
-          file?.patient.nationality !== 10
-            ? file?.patient.idOrPassport
-            : undefined,
+        idOrPassport: file?.patient.idOrPassport ?? "",
         city: file?.patient.city ?? undefined,
         residence: file?.patient.residence ?? undefined,
         gender: file?.patient.gender ?? undefined,

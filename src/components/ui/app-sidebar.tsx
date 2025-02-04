@@ -34,11 +34,30 @@ export function AppSidebar() {
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const [openCollapsible, setOpenCollapsible] = useState(false);
+  const [filtteredSides, setFiltteredSides] = useState(sides);
   const { data } = useSession();
   const [userType, setUserType] = useState<IUserType>();
   useEffect(() => {
     if (data) {
       setUserType(data.user.userType);
+      if (data.user.userType === "reception") {
+        setFiltteredSides({
+          sides: sides.sides.filter(
+            (side) => side.title !== "الإدارة" && side.title !== "التشخيص"
+          ),
+          tools: sides.tools,
+        });
+      } else if (
+        data.user.userType === "data_entry" ||
+        data.user.userType === "sho"
+      ) {
+        setFiltteredSides({
+          sides: sides.sides.filter(
+            (side) => side.title !== "الإدارة" && side.title !== "الاستعلامات"
+          ),
+          tools: sides.tools,
+        });
+      }
     }
   }, [data]);
   if (!userType) return <></>;
@@ -60,7 +79,7 @@ export function AppSidebar() {
             <SidebarGroupLabel>لوحة التحكم</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {sides.sides.map((item: side | sideSubMenu) => {
+                {filtteredSides.sides.map((item: side | sideSubMenu) => {
                   if ("url" in item) {
                     return (
                       <SidebarMenuItem key={item.title}>
@@ -178,7 +197,7 @@ export function AppSidebar() {
           <SidebarGroupLabel>لوحة التحكم</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {sides.sides.map((item: side | sideSubMenu) => {
+              {filtteredSides.sides.map((item: side | sideSubMenu) => {
                 if ("url" in item) {
                   return (
                     <SidebarMenuItem key={item.title}>

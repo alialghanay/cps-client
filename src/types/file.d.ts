@@ -181,7 +181,6 @@ declare module "file" {
 
   interface GetFile {
     id: number;
-    createdBy: DataEntry;
     updatedBy: DataEntry;
     status: FileStatus;
     fileNo: string;
@@ -190,6 +189,9 @@ declare module "file" {
     diagnosis?: GetDiagnoses; // If present
     sample: GetSample[];
     createdAt: string;
+    createdBy: DataEntry;
+    assignedDataEntry?: DataEntry;
+    assignedSho?: DataEntry;
   }
 
   interface PostFile {

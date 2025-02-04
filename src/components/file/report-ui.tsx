@@ -128,7 +128,7 @@ const ReportUi = () => {
             }
             setReportDialogOpen(open);
           }}
-          title="هل تريد عرض ام تحميل التقرير الطبي؟"
+          title="هل تريد عرض ام تنزيل التقرير الطبي؟"
         >
           <div className="flex justify-between items-center mx-4">
             <Button variant="default" asChild>
@@ -140,7 +140,7 @@ const ReportUi = () => {
               variant="secondary"
               onClick={() => handleDownloadReport(reportResponse)}
             >
-              تحميل
+              تنزيل
             </Button>
           </div>
         </DialogUi>

@@ -19,12 +19,13 @@ import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Printer, Trash } from "lucide-react";
 import formSchema from "./schema";
 import { PostFile } from "@/lib/features/file/action";
-import { PostFile as IPostFile, SampleType } from "file";
+import { PostFile as IPostFile, PostFileResponse, SampleType } from "file";
 import nameSpliter from "@/hooks/name-spliter";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import Receipt from "./receipt";
 import { useRouter } from "next/navigation";
 import { closeDialog } from "@/lib/features/ui/slice";
+import generateQRCode from "@/hooks/generate-qr-code";
 
 const AddFile = () => {
   const dispatch = useAppDispatch();
@@ -32,6 +33,7 @@ const AddFile = () => {
   const [sampleCount, setSampleCount] = useState(1);
   const { postFileResponse } = useAppSelector((state) => state.file);
   const { isDialogOpen } = useAppSelector((state) => state.ui);
+  const [qrCode, setQRCode] = useState<string | null>(null);
   const router = useRouter();
   const methods = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -44,8 +46,7 @@ const AddFile = () => {
         address: "",
         phoneNumber: "",
         email: "",
-        nationalId: undefined,
-        passportNumber: undefined,
+        idOrPassport: "",
       },
       clinicData: {
         hbvStatus: false,
@@ -87,7 +88,17 @@ const AddFile = () => {
         })),
       ],
     };
-    dispatch(PostFile({ body, token: data?.user.access }));
+    dispatch(PostFile({ body, token: data?.user.access })).then(async (res) => {
+      if (res.meta.requestStatus === "fulfilled") {
+        try {
+          const response = res.payload as PostFileResponse;
+          const qrCode = await generateQRCode(response.patient.password);
+          setQRCode(qrCode);
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    });
   };
   useEffect(() => {
     if (!isDialogOpen) {
@@ -158,18 +169,13 @@ const AddFile = () => {
           <SampleForm key={i} sampleIndex={i} token={data?.user.access} />
         ))}
         <div className="flex justify-end items-center">
-          {postFileResponse ? (
+          {postFileResponse && qrCode ? (
             <PDFDownloadLink
-              document={<Receipt data={postFileResponse} />}
-              fileName="report.pdf"
+              document={<Receipt data={postFileResponse} qrCodeUrl={qrCode} />}
+              fileName={`receipt-${postFileResponse.fileNo}.pdf`}
+              onClick={() => dispatch(closeDialog())}
             >
-              <Button
-                size="icon"
-                variant="secondary"
-                onClick={() => {
-                  dispatch(closeDialog());
-                }}
-              >
+              <Button size="icon" variant="secondary">
                 <Printer size={24} />
               </Button>
             </PDFDownloadLink>

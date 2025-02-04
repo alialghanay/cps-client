@@ -27,7 +27,7 @@ const DoctorsUi = () => {
   const [editOpen, setEditOpen] = useState<boolean>(false);
   const [editData, setEditData] = useState<GetDoctor>();
   const [openDelete, setOpenDelete] = useState(false);
-  const [isActive, setIsActive] = useState<boolean>(false);
+
   useEffect(() => {
     const token = data?.user?.access;
     if (!token) return;

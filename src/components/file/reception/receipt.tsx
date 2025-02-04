@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Document,
   Page,
@@ -6,8 +5,12 @@ import {
   View,
   StyleSheet,
   Font,
+  Image,
 } from "@react-pdf/renderer";
 import { PostFileResponse } from "file";
+import fileState from "@/lib/jsons/file-status.json";
+import logo from "./assets/logo.png";
+import convertBase64ToBlobURL from "@/hooks/convertBase64ToBlobURL";
 
 Font.register({
   family: "Cairo",
@@ -16,121 +19,159 @@ Font.register({
   fontWeight: "normal",
 });
 
-// Define styles
 const styles = StyleSheet.create({
   page: {
-    padding: 30,
+    padding: 24,
     fontSize: 12,
     fontFamily: "Cairo",
-    textAlign: "right", // Align all text to the right
-    direction: "rtl", // Set text direction to RTL for Arabic
+    textAlign: "right",
+    direction: "rtl",
+    border: "4px solid #c30010",
+  },
+  header: {
+    flexDirection: "row-reverse",
+    justifyContent: "space-between",
+    marginBottom: 10,
   },
   section: {
     marginBottom: 15,
     padding: 10,
     borderBottom: "1px solid #ddd",
   },
-  heading: {
-    fontSize: 16,
-    fontWeight: "bold",
-    marginBottom: 5,
-  },
-  label: {
-    fontWeight: "bold",
-  },
-  value: {
-    marginBottom: 5,
-  },
   table: {
     width: "100%",
-    marginTop: 10,
     border: "1px solid #ddd",
+    borderCollapse: "collapse",
+    textAlign: "right",
   },
   tableRow: {
-    flexDirection: "row",
+    flexDirection: "row-reverse",
+    borderBottom: "1px solid #ddd",
   },
   tableCell: {
     flex: 1,
-    border: "1px solid #ddd",
     padding: 5,
     fontSize: 10,
+    borderRight: "1px solid #ddd",
+  },
+  heading: {
+    fontSize: 14,
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
+  qrCode: {
+    width: 80,
+    height: 80,
+    alignSelf: "center",
+    marginTop: 10,
   },
 });
 
 interface ReceiptProps {
   data: PostFileResponse;
+  qrCodeUrl: string;
 }
 
-const Receipt = ({ data }: ReceiptProps) => {
+const Receipt = ({ data, qrCodeUrl }: ReceiptProps) => {
   return (
     <Document>
       <Page size="A4" style={styles.page}>
-        {/* File Information */}
+        <View style={styles.header}>
+          <View
+            style={{
+              textAlign: "center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Text style={{ color: "#c30010" }}>دولة ليبيا</Text>
+            <Text style={styles.heading}>مستشفي طرابلس المركزي</Text>
+            <Text style={styles.heading}>قسم علم الامراض</Text>
+          </View>
+          <Image src={logo.src} style={{ width: 100, height: 100 }} />
+          <View
+            style={{
+              textAlign: "center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Text style={{ color: "#c30010" }}>STATE OF LIBYA</Text>
+            <Text>TRIPOLI CENTRAL HOSPITAL</Text>
+            <Text>DEPARTMENT OF PATHOLOGY</Text>
+          </View>
+        </View>
+
+        {/* File Information Table */}
         <View style={styles.section}>
           <Text style={styles.heading}>معلومات الملف</Text>
-          <Text style={styles.label}>رقم الملف:</Text>
-          <Text style={styles.value}>{data.fileNo}</Text>
-          <Text style={styles.label}>الحالة:</Text>
-          <Text style={styles.value}>{data.status}</Text>
-          <Text style={styles.label}>تاريخ الإنشاء:</Text>
-          <Text style={styles.value}>{data.createdAt}</Text>
+          <View style={styles.table}>
+            <View style={styles.tableRow}>
+              <Text style={styles.tableCell}>رقم الملف</Text>
+              <Text style={styles.tableCell}>{data.fileNo}</Text>
+              <Text style={styles.tableCell}>الحالة</Text>
+              <Text style={styles.tableCell}>
+                {fileState.find((s) => s.value == data.status)?.label ?? ""}
+              </Text>
+            </View>
+          </View>
         </View>
 
-        {/* Patient Information */}
+        {/* Patient Information Table */}
         <View style={styles.section}>
           <Text style={styles.heading}>معلومات المريض</Text>
-          <Text style={styles.label}>الاسم:</Text>
-          <Text style={styles.value}>{data.patient.name}</Text>
-          <Text style={styles.label}>الاسم الكامل (بالعربية):</Text>
-          <Text style={styles.value}>{data.patient.fullNameInArabic}</Text>
-          <Text style={styles.label}>اسم الأم:</Text>
-          <Text style={styles.value}>{data.patient.motherName}</Text>
-          <Text style={styles.label}>تاريخ الميلاد:</Text>
-          <Text style={styles.value}>{data.patient.birthDate}</Text>
-          <Text style={styles.label}>البريد الإلكتروني:</Text>
-          <Text style={styles.value}>{data.patient.email}</Text>
-          <Text style={styles.label}>رقم الهاتف:</Text>
-          <Text style={styles.value}>{data.patient.phoneNumber}</Text>
-          <Text style={styles.label}>كلمة المرور:</Text>
-          <Text style={styles.value}>{data.patient.password}</Text>
+          <View style={styles.table}>
+            <View style={styles.tableRow}>
+              <Text style={styles.tableCell}>الاسم</Text>
+              <Text style={styles.tableCell}>الاسم الكامل (بالعربية)</Text>
+              <Text style={styles.tableCell}>البريد الإلكتروني</Text>
+              <Text style={styles.tableCell}>رقم الهاتف</Text>
+            </View>
+            <View style={styles.tableRow}>
+              <Text style={styles.tableCell}>{data.patient.name}</Text>
+              <Text style={styles.tableCell}>
+                {data.patient.fullNameInArabic}
+              </Text>
+              <Text style={styles.tableCell}>{data.patient.email}</Text>
+              <Text style={styles.tableCell}>{data.patient.phoneNumber}</Text>
+            </View>
+          </View>
         </View>
 
-        {/* Clinic Data */}
+        {/* Clinic Data Table */}
         <View style={styles.section}>
           <Text style={styles.heading}>بيانات العيادة</Text>
-          <Text style={styles.label}>اسم المنشأة الطبية:</Text>
-          <Text style={styles.value}>
-            {data.clinicData.medicalFacilityName}
-          </Text>
-          <Text style={styles.label}>السجل الطبي:</Text>
-          <Text style={styles.value}>{data.clinicData.histroy}</Text>
-          <Text style={styles.label}>الطبيب:</Text>
-          <Text style={styles.value}>{data.clinicData.doctor}</Text>
+          <View style={styles.table}>
+            <View style={styles.tableRow}>
+              <Text style={styles.tableCell}>اسم المنشأة الطبية</Text>
+              <Text style={styles.tableCell}>الطبيب</Text>
+            </View>
+            <View style={styles.tableRow}>
+              <Text style={styles.tableCell}>
+                {data.clinicData.medicalFacilityName}
+              </Text>
+              <Text style={styles.tableCell}>{data.clinicData.doctor}</Text>
+            </View>
+          </View>
         </View>
 
-        {/* Sample Information */}
-        <View style={styles.section}>
-          <Text style={styles.heading}>معلومات العينة</Text>
-          {data.sample.map((sample, index) => (
-            <View key={index} style={styles.table}>
-              <View style={styles.tableRow}>
-                <Text style={styles.tableCell}>مصدر العينة:</Text>
-                <Text style={styles.tableCell}>{sample.sampleSource}</Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={styles.tableCell}>تاريخ العينة:</Text>
-                <Text style={styles.tableCell}>{sample.sampleDate}</Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={styles.tableCell}>نوع العينة:</Text>
-                <Text style={styles.tableCell}>{sample.sampleType}</Text>
-              </View>
-              <View style={styles.tableRow}>
-                <Text style={styles.tableCell}>المسحة:</Text>
-                <Text style={styles.tableCell}>{sample.specimen}</Text>
-              </View>
-            </View>
-          ))}
+        {/* QR Code and Date */}
+        <View
+          style={{
+            flexDirection: "row-reverse",
+            justifyContent: "space-between",
+            marginBottom: 15,
+          }}
+        >
+          <Text style={styles.heading}>كلمة المرور</Text>
+          <Image
+            src={convertBase64ToBlobURL(qrCodeUrl, qrCodeUrl)}
+            style={styles.qrCode}
+          />
+          <Text style={styles.heading}>تاريخ الإنشاء</Text>
+          <Text>{new Date(data.createdAt).toLocaleDateString()}</Text>
         </View>
       </Page>
     </Document>
