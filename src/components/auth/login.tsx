@@ -6,7 +6,6 @@ import { z } from "zod";
 import {
   Form,
   FormControl,
-  FormDescription, // did not use this component
   FormField,
   FormItem,
   FormLabel,
@@ -17,6 +16,9 @@ import { Input } from "../ui/input";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { SquareArrowOutUpRight } from "lucide-react";
+import { isAxiosError } from "axios";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   username: z.string({
@@ -29,7 +31,11 @@ const formSchema = z.object({
 });
 
 const Login = () => {
-  // 1. Define your form.
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const route = useRouter();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -38,18 +44,40 @@ const Login = () => {
     },
   });
 
-  // 2. Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    signIn("credentials", {
-      username: values.username,
-      password: values.password,
-      redirect: true,
-      callbackUrl: "/",
-    });
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setLoading(true);
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    try {
+      const res = await signIn("credentials", {
+        username: values.username,
+        password: values.password,
+        redirect: false, // Prevents automatic redirect
+      });
+
+      if (res?.ok) {
+        setSuccessMessage("تم تسجيل الدخول بنجاح");
+        route.push("/");
+      } else {
+        setErrorMessage(res?.error || "حدث خطأ أثناء تسجيل الدخول");
+      }
+    } catch (err) {
+      if (err instanceof Error) {
+        setErrorMessage(err.message);
+      } else if (isAxiosError(err)) {
+        setErrorMessage(err.response?.data?.detail || "حدث خطأ ما");
+      } else {
+        setErrorMessage("حدث خطأ ما");
+      }
+    } finally {
+      setLoading(false);
+    }
   }
+
   return (
-    <div className="bg-primary-foreground border-primary border-2 rounded-lg p-4 shadow">
-      {/* Title and Descrption */}
+    <section className="bg-primary-foreground border-primary border-2 rounded-lg p-4 shadow">
+      {/* Title and Description */}
       <div className="flex flex-col justify-center items-center">
         <h1 className="text-primary text-xl">بيانات تسجيل الدخول</h1>
         <p className="text-slate-400">
@@ -57,7 +85,7 @@ const Login = () => {
         </p>
       </div>
 
-      {/* Credentials */}
+      {/* Credentials Form */}
       <div>
         <Form {...form}>
           <form
@@ -95,6 +123,7 @@ const Login = () => {
                 </FormItem>
               )}
             />
+
             <Link
               href="/auth/reset-password"
               className="flex items-center justify-center gap-2"
@@ -102,13 +131,24 @@ const Login = () => {
               <SquareArrowOutUpRight className="text-primary" />
               <p className="text-primary">نسيت كلمة المرور؟</p>
             </Link>
+
             <div className="flex justify-center">
-              <Button type="submit">تسجيل الدخول</Button>
+              <Button type="submit" disabled={loading}>
+                {loading ? "جارٍ تسجيل الدخول..." : "تسجيل الدخول"}
+              </Button>
             </div>
           </form>
         </Form>
       </div>
-    </div>
+
+      {/* Messages */}
+      {errorMessage && (
+        <p className="text-red-500 text-center mt-2">{errorMessage}</p>
+      )}
+      {successMessage && (
+        <p className="text-green-500 text-center mt-2">{successMessage}</p>
+      )}
+    </section>
   );
 };
 

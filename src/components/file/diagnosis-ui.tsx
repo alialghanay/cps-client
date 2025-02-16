@@ -10,7 +10,13 @@ import fileStatus from "@/lib/jsons/file-status.json";
 import { useRouter } from "next/navigation";
 import DialogUi from "../ui/general-dialog/dialog";
 import ApproveFile from "./diagnosis/approval";
-const allowedUserTypes = ["admin", "specialist", "consultant"];
+const allowedUserTypes = [
+  "admin",
+  "specialist",
+  "consultant",
+  "sho",
+  "data_entry",
+];
 
 const DiagnosisUi = () => {
   const { data } = useSession();
@@ -23,6 +29,10 @@ const DiagnosisUi = () => {
 
   useEffect(() => {
     const token = data?.user?.access;
+    console.log(data?.user.userType);
+    if (data?.user.userType && !allowedUserTypes.includes(data.user.userType)) {
+      router.push("/");
+    }
     if (!token) return;
     dispatch(GetFiles({ token, search, page }));
   }, [dispatch, data, search, page, isDialogOpen]);

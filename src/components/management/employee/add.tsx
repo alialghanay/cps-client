@@ -56,8 +56,9 @@ const AddStaff = ({ setOpened, token }: AddStaffProps) => {
       email: values.email,
       role: values.role as EmployeeRole,
     };
-    await dispatch(PostEmployee({ token, postreq }));
-    setOpened(false);
+    await dispatch(PostEmployee({ token, postreq })).then((res) => {
+      if (res.meta.requestStatus === "fulfilled") setOpened(false);
+    });
   }
   return (
     <Form {...form}>

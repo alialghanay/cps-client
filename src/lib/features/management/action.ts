@@ -33,8 +33,10 @@ export const GetMedicalFacilities = createAsyncThunk(
       // Make the request
       const { data } = await axios.get(`${route}?${params.toString()}`);
       return data as DjangoPaginated<GetMedicalFacility>;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -54,8 +56,10 @@ export const PostMedicalFacility = createAsyncThunk(
     try {
       const { data } = await axios.post(route, postreq);
       return data as GetMedicalFacility;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -68,8 +72,10 @@ export const DeleteMedicalFacility = createAsyncThunk(
 
     try {
       await axios.delete(route);
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -91,8 +97,10 @@ export const PutMedicalFacility = createAsyncThunk(
     try {
       const { data } = await axios.put(route, putreq);
       return data as GetMedicalFacility;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -105,8 +113,10 @@ export const GetNationality = createAsyncThunk(
     try {
       const { data } = await axios.get(route);
       return data as IGetNationality[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -119,8 +129,10 @@ export const GetCity = createAsyncThunk(
     try {
       const { data } = await axios.get(route);
       return data as IGetCity[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -133,8 +145,10 @@ export const GetMedicalFacilitiesNames = createAsyncThunk(
     try {
       const { data } = await axios.get(route);
       return data as INames[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -147,8 +161,10 @@ export const GetDepartmentNames = createAsyncThunk(
     try {
       const { data } = await axios.get(route);
       return data as INames[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -158,12 +174,8 @@ export const GetSubOrgansNames = createAsyncThunk(
   async ({ token }: { token?: string }): Promise<INames[]> => {
     const axios = useAxios({ auth: true, token });
     const route = "/management/api/sub-organ-name/";
-    try {
-      const { data } = await axios.get(route);
-      return data as INames[];
-    } catch (error) {
-      throw error;
-    }
+    const { data } = await axios.get(route);
+    return data as INames[];
   }
 );
 
@@ -175,8 +187,10 @@ export const GetCytologyNames = createAsyncThunk(
     try {
       const { data } = await axios.get(route);
       return data as INames[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -189,8 +203,10 @@ export const GetTumor = createAsyncThunk(
     try {
       const { data } = await axios.get(route);
       return data as INames[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );

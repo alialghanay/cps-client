@@ -25,7 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { DocotorRole, GetDoctor } from "next-auth";
-import nameSpliter from "@/hooks/name-spliter";
+import nameSpliter from "@/lib/utils/name-spliter";
 import { editFormSchema as formSchema } from "./schemas";
 
 interface EditDoctorProps {
@@ -57,7 +57,9 @@ const EditDoctor = ({ setOpened, token, doctor }: EditDoctorProps) => {
         token,
         putreq: { ...values, role: values.role as DocotorRole, id: doctor.id },
       })
-    ).then(() => setOpened(false));
+    ).then((res) => {
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null;
+    });
   }
   return (
     <Form {...form}>

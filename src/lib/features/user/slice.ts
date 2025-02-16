@@ -15,6 +15,7 @@ import {
   GetShoList,
 } from "./action";
 import { toast } from "sonner";
+import { handleAxiosError } from "@/lib/utils/handle-axios-error";
 
 const initialState: UserState = {
   isLoading: false,
@@ -86,13 +87,7 @@ const userSlice = createSlice({
           break;
       }
     });
-    builder.addCase(ForgetPassword.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "البيانات المدخلة غير صحيحة";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(ForgetPassword.rejected, handleAxiosError);
     builder.addCase(GetDoctors.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -103,13 +98,7 @@ const userSlice = createSlice({
       toast.dismiss();
       state.doctors = action.payload;
     });
-    builder.addCase(GetDoctors.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء جلب الأطباء";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetDoctors.rejected, handleAxiosError);
     builder.addCase(GetEmployees.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -120,13 +109,7 @@ const userSlice = createSlice({
       toast.dismiss();
       state.employees = action.payload;
     });
-    builder.addCase(GetEmployees.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء جلب الموظفين";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetEmployees.rejected, handleAxiosError);
     builder.addCase(PostEmployee.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -138,13 +121,7 @@ const userSlice = createSlice({
       state.employee = action.payload;
       toast.success("تم إضافة الموظف بنجاح");
     });
-    builder.addCase(PostEmployee.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء إضافة الموظف";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PostEmployee.rejected, handleAxiosError);
     builder.addCase(PutEmployee.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -156,13 +133,7 @@ const userSlice = createSlice({
       state.employee = action.payload;
       toast.success("تم تعديل الموظف بنجاح");
     });
-    builder.addCase(PutEmployee.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء تعديل الموظف";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PutEmployee.rejected, handleAxiosError);
     builder.addCase(DeleteEmployee.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -173,13 +144,7 @@ const userSlice = createSlice({
       toast.dismiss();
       toast.success("تم حذف الموظف بنجاح");
     });
-    builder.addCase(DeleteEmployee.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء حذف الموظف";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(DeleteEmployee.rejected, handleAxiosError);
     builder.addCase(PostDoctor.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -191,14 +156,7 @@ const userSlice = createSlice({
       state.doctor = action.payload;
       toast.success("تم إضافة الطبيب بنجاح");
     });
-    builder.addCase(PostDoctor.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      console.log(action.error);
-      const error = "حدث خطأ أثناء إضافة الطبيب";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PostDoctor.rejected, handleAxiosError);
     builder.addCase(DeleteDoctor.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -209,13 +167,7 @@ const userSlice = createSlice({
       toast.dismiss();
       toast.success("تم حذف الطبيب بنجاح");
     });
-    builder.addCase(DeleteDoctor.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء حذف الطبيب";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(DeleteDoctor.rejected, handleAxiosError);
     builder.addCase(PutDoctor.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -227,13 +179,7 @@ const userSlice = createSlice({
       state.doctor = action.payload;
       toast.success("تم تعديل الطبيب بنجاح");
     });
-    builder.addCase(PutDoctor.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء تعديل الطبيب";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PutDoctor.rejected, handleAxiosError);
     builder.addCase(ToggleUserActive.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -244,13 +190,7 @@ const userSlice = createSlice({
       toast.dismiss();
       toast.success("تم تغيير حالة المستخدم بنجاح");
     });
-    builder.addCase(ToggleUserActive.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء تغيير حالة المستخدم";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(ToggleUserActive.rejected, handleAxiosError);
     builder.addCase(GetDataEntryList.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -262,13 +202,7 @@ const userSlice = createSlice({
       toast.success("تم جلب قائمة موظفي الإدخال بنجاح");
       state.dataEntryList = action.payload;
     });
-    builder.addCase(GetDataEntryList.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء جلب قائمة موظفي الإدخال";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetDataEntryList.rejected, handleAxiosError);
     builder.addCase(GetShoList.pending, (state) => {
       state.isLoading = true;
       state.Error = null;
@@ -280,13 +214,7 @@ const userSlice = createSlice({
       toast.success("تم جلب قائمة الاطباء بنجاح");
       state.shoList = action.payload;
     });
-    builder.addCase(GetShoList.rejected, (state, action) => {
-      state.isLoading = false;
-      toast.dismiss();
-      const error = "حدث خطأ أثناء جلب قائمة الاطباء";
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetShoList.rejected, handleAxiosError);
   },
 });
 

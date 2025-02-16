@@ -1,5 +1,6 @@
 const nameSpliter = (str: string) => {
   const names = str.split(" ");
+  console.log(names);
   switch (names.length) {
     case 1:
       return {

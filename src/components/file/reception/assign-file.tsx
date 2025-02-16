@@ -7,7 +7,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import CalaculateAge from "@/hooks/calaculate-age";
+import CalaculateAge from "@/lib/utils/calaculate-age";
 import { GetFile } from "file";
 import { userType } from "next-auth";
 import { assignFileSchema } from "./schema";
@@ -52,8 +52,8 @@ const AssignFile = ({
     }
   }, [dispatch, token, userTypes]);
   const onAssign = (data: z.infer<typeof assignFileSchema>) => {
-    dispatch(AssignFileAction({ token, body: data })).then(() =>
-      setOpened(false)
+    dispatch(AssignFileAction({ token, body: data })).then((res) =>
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null
     );
   };
   return (

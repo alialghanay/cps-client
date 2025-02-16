@@ -6,7 +6,6 @@ import { z } from "zod";
 import {
   Form,
   FormControl,
-  FormDescription, // did not use this component
   FormField,
   FormItem,
   FormLabel,
@@ -55,7 +54,9 @@ const EditMed = ({ setOpened, token, medcalFacilities }: EditMedProps) => {
         id,
         putreq: { ...values, type: values.type as MedicalFacilityType },
       })
-    ).then(() => setOpened(false));
+    ).then((res) => {
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null;
+    });
   }
   return (
     <Form {...form}>

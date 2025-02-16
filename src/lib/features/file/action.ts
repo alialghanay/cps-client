@@ -35,8 +35,10 @@ export const GetFiles = createAsyncThunk(
 
       const { data } = await axios.get(`/file/api/files?${params.toString()}`);
       return data as DjangoPaginated<GetFile>;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -51,8 +53,10 @@ export const GetFileById = createAsyncThunk(
     try {
       const { data } = await axios.get(`/file/api/files/${id}/`);
       return data as GetFile;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -118,8 +122,10 @@ export const AssignFile = createAsyncThunk(
       const { id } = body;
       const { data } = await axios.patch(`/file/api/files/${id}/assign/`, body);
       return data as GetFile;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -169,8 +175,10 @@ export const GetReports = createAsyncThunk(
         `/file/api/reports?${params.toString()}`
       );
       return data as DjangoPaginated<GetFile>;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );

@@ -16,7 +16,7 @@ import { ForgetPassword } from "@/lib/features/user/action";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
-import validatePassword from "@/hooks/validate-password";
+import validatePassword from "@/lib/utils/validate-password";
 
 const formSchema = z
   .object({

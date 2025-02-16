@@ -8,6 +8,7 @@ import {
   PostSpeechRecognition,
 } from "./action";
 import { toast } from "sonner";
+import { handleAxiosError } from "@/lib/utils/handle-axios-error";
 const initialState: AnalysisState = {
   isLoading: false,
   Error: null,
@@ -41,13 +42,7 @@ const analysisSlice = createSlice({
       toast.success("تم تحميل توزيع الأورام بنجاح");
       state.tumorDistribution = action.payload;
     });
-    builder.addCase(GetTumorDistribution.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetTumorDistribution.rejected, handleAxiosError);
     builder.addCase(GetSampleTypeAnalysis.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل تحليل أنواع العينات");
@@ -59,13 +54,7 @@ const analysisSlice = createSlice({
       toast.success("تم تحميل تحليل أنواع العينات بنجاح");
       state.sampleTypeAnalysis = action.payload;
     });
-    builder.addCase(GetSampleTypeAnalysis.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetSampleTypeAnalysis.rejected, handleAxiosError);
     builder.addCase(GetFilesCreatedOverTime.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل الملفات المنشأة");
@@ -77,13 +66,7 @@ const analysisSlice = createSlice({
       toast.success("تم تحميل الملفات المنشأة بنجاح");
       state.filesCreatedOverTime = action.payload;
     });
-    builder.addCase(GetFilesCreatedOverTime.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetFilesCreatedOverTime.rejected, handleAxiosError);
     builder.addCase(GetStatusDistribution.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل توزيع الحالات");
@@ -95,13 +78,7 @@ const analysisSlice = createSlice({
       toast.success("تم تحميل توزيع الحالات بنجاح");
       state.statusDistribution = action.payload;
     });
-    builder.addCase(GetStatusDistribution.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetStatusDistribution.rejected, handleAxiosError);
     builder.addCase(PostSpeechRecognition.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري التحليل");
@@ -113,13 +90,7 @@ const analysisSlice = createSlice({
       toast.success("تم التحليل بنجاح");
       state.speechText = action.payload.text;
     });
-    builder.addCase(PostSpeechRecognition.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PostSpeechRecognition.rejected, handleAxiosError);
   },
 });
 

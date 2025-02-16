@@ -1,4 +1,4 @@
-import validatePassword from "@/hooks/validate-password";
+import validatePassword from "@/lib/utils/validate-password";
 import { z } from "zod";
 import employeeRoles from "@/lib/jsons/employee-roles.json";
 

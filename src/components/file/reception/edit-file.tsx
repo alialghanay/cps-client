@@ -19,15 +19,15 @@ import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Trash } from "lucide-react";
 import formSchema from "./schema";
 import { PutFile } from "@/lib/features/file/action";
-import { GetSample, PutFile as IPutFile, SampleType } from "file";
-import nameSpliter from "@/hooks/name-spliter";
+import { PutFile as IPutFile, SampleType } from "file";
+import nameSpliter from "@/lib/utils/name-spliter";
 import { useParams, useRouter } from "next/navigation";
 
 const EditFile = () => {
   const dispatch = useAppDispatch();
   const { data } = useSession();
   const { id } = useParams();
-  const { Error, isLoading, file } = useAppSelector((state) => state.file);
+  const { file } = useAppSelector((state) => state.file);
   const [sampleCount, setSampleCount] = useState(1);
   const router = useRouter();
   useEffect(() => {

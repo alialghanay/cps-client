@@ -7,7 +7,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import CalaculateAge from "@/hooks/calaculate-age";
+import CalaculateAge from "@/lib/utils/calaculate-age";
 import { GetFile } from "file";
 import { userType } from "next-auth";
 import { approvalSchema } from "./schema";
@@ -42,8 +42,8 @@ const ApproveFile = ({
   });
 
   const onApprove = (data: z.infer<typeof approvalSchema>) => {
-    dispatch(ApproveFileAction({ token, body: data })).then(() =>
-      setOpened(false)
+    dispatch(ApproveFileAction({ token, body: data })).then((res) =>
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null
     );
   };
 

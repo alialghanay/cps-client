@@ -1,7 +1,6 @@
 declare module "ui" {
   import { ChartConfig } from "@/components/ui/chart";
-  import { ReactElement, ReactNode } from "react";
-  import { ChartData, ColorFulChartData } from "analysis";
+  import { ChartData } from "analysis";
 
   // sides
   type side<T = any> = {

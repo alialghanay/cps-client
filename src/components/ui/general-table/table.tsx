@@ -2,7 +2,6 @@ import { Table, TableCaption } from "@/components/ui/table";
 import Header from "./header";
 import Body from "./body";
 import { ITableProps } from "ui";
-import { Pagination } from "../pagination";
 import CPSPagination from "./pagination";
 
 const CPSTable = <T,>({

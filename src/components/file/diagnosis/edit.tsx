@@ -20,8 +20,8 @@ import { z } from "zod";
 import { ArrowLeftIcon, PlusIcon, Trash } from "lucide-react";
 import formSchema from "./schema";
 import { PutFile } from "@/lib/features/file/action";
-import { GetSample, PutFile as IPutFile, SampleType } from "file";
-import nameSpliter from "@/hooks/name-spliter";
+import { PutFile as IPutFile, SampleType } from "file";
+import nameSpliter from "@/lib/utils/name-spliter";
 import { useParams, useRouter } from "next/navigation";
 import DiagnosisForm from "../forms/diagnosis";
 
@@ -29,7 +29,7 @@ const EditFile = () => {
   const dispatch = useAppDispatch();
   const { data } = useSession();
   const { id } = useParams();
-  const { Error, isLoading, file } = useAppSelector((state) => state.file);
+  const { file } = useAppSelector((state) => state.file);
   const [sampleCount, setSampleCount] = useState(1);
 
   const router = useRouter();
@@ -101,14 +101,7 @@ const EditFile = () => {
         phoneNumber: file?.patient.phoneNumber ?? "",
         email: file?.patient.email ?? "",
         nationality: file?.patient.nationality ?? undefined,
-        nationalId:
-          file?.patient.nationality === 10
-            ? file?.patient.idOrPassport
-            : undefined,
-        passportNumber:
-          file?.patient.nationality !== 10
-            ? file?.patient.idOrPassport
-            : undefined,
+        idOrPassport: file?.patient.idOrPassport ?? "",
         city: file?.patient.city ?? undefined,
         residence: file?.patient.residence ?? undefined,
         gender: file?.patient.gender ?? undefined,

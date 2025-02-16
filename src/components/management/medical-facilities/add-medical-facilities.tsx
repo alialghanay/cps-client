@@ -52,7 +52,9 @@ const AddMed = ({ setOpened, token }: AddMedProps) => {
         token,
         postreq: { ...values, type: values.type as MedicalFacilityType },
       })
-    ).then(() => setOpened(false));
+    ).then((res) => {
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null;
+    });
   }
   return (
     <Form {...form}>

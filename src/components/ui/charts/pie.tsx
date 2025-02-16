@@ -17,7 +17,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { ChartProps } from "ui";
-import ChartDataWithFill from "@/hooks/chart-data-with-fill";
+import ChartDataWithFill from "@/lib/utils/chart-data-with-fill";
 
 const PieChartUi = ({
   title,

@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { clearPostReceptionResponse } from "@/lib/features/file/slice";
 import DialogUi from "../ui/general-dialog/dialog";
 import AssignFile from "./reception/assign-file";
+const allowedUserTypes = ["admin", "specialist", "consultant", "reception"];
 
 const ReceptionUi = () => {
   const { data } = useSession();
@@ -22,8 +23,12 @@ const ReceptionUi = () => {
   const [assignFile, setAssignFile] = useState<boolean>(false);
   useEffect(() => {
     const token = data?.user?.access;
+    console.log(data?.user.userType);
+    if (data?.user.userType && !allowedUserTypes.includes(data.user.userType)) {
+      router.push("/");
+    }
     if (!token) return;
-    dispatch(GetFiles({ token, search, page })).then((res) => {
+    dispatch(GetFiles({ token, search, page })).then(() => {
       dispatch(clearPostReceptionResponse());
     });
   }, [dispatch, data, search, page, isDialogOpen, assignFile]);
@@ -109,7 +114,7 @@ const ReceptionUi = () => {
             onView(item) {
               dispatch(
                 GetFileById({ token: data?.user.access, id: item.id })
-              ).then((res) => {
+              ).then(() => {
                 setAssignFile(true);
               });
             },

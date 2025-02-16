@@ -6,7 +6,6 @@ import { z } from "zod";
 import {
   Form,
   FormControl,
-  FormDescription, // did not use this component
   FormField,
   FormItem,
   FormLabel,
@@ -56,7 +55,9 @@ const AddDoctor = ({ setOpened, token }: AddDoctorProps) => {
         token,
         postreq: { ...values, role: values.role as DocotorRole },
       })
-    ).then(() => setOpened(false));
+    ).then((res) => {
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null;
+    });
   }
   return (
     <Form {...form}>

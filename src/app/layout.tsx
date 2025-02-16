@@ -18,12 +18,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <Providers>
-        <body className={`${cairo.className} antialiased`}>
+      <body className={`${cairo.className} antialiased`}>
+        <Providers>
           {children}
-          <Toaster />
-        </body>
-      </Providers>
+          <Toaster richColors />
+        </Providers>
+      </body>
     </html>
   );
 }

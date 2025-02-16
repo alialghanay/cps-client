@@ -14,6 +14,7 @@ import {
   GetTumor,
 } from "./action";
 import { toast } from "sonner";
+import { handleAxiosError } from "@/lib/utils/handle-axios-error";
 const initialState: ManagementState = {
   isLoading: false,
   Error: null,
@@ -49,13 +50,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل المرافق الطبية بنجاح");
       state.medcalFacilities = action.payload;
     });
-    builder.addCase(GetMedicalFacilities.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetMedicalFacilities.rejected, handleAxiosError);
     builder.addCase(GetMedicalFacilitiesNames.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل أسماء المرافق الطبية");
@@ -67,13 +62,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل أسماء المرافق الطبية بنجاح");
       state.medcalFacilityNames = action.payload;
     });
-    builder.addCase(GetMedicalFacilitiesNames.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetMedicalFacilitiesNames.rejected, handleAxiosError);
     builder.addCase(GetDepartmentNames.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل أسماء الأقسام");
@@ -85,13 +74,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل أسماء الأقسام بنجاح");
       state.departmentsNames = action.payload;
     });
-    builder.addCase(GetDepartmentNames.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetDepartmentNames.rejected, handleAxiosError);
     builder.addCase(PostMedicalFacility.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري إضافة المرفق الطبي");
@@ -103,13 +86,7 @@ const managementSlice = createSlice({
       toast.success("تم إضافة المرفق الطبي بنجاح");
       state.medcalFacilities?.results.push(action.payload);
     });
-    builder.addCase(PostMedicalFacility.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PostMedicalFacility.rejected, handleAxiosError);
     builder.addCase(DeleteMedicalFacility.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري حذف المرفق الطبي");
@@ -120,13 +97,7 @@ const managementSlice = createSlice({
       toast.dismiss();
       toast.success("تم حذف المرفق الطبي بنجاح");
     });
-    builder.addCase(DeleteMedicalFacility.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(DeleteMedicalFacility.rejected, handleAxiosError);
     builder.addCase(PutMedicalFacility.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تعديل المرفق الطبي");
@@ -137,13 +108,7 @@ const managementSlice = createSlice({
       toast.dismiss();
       toast.success("تم تعديل المرفق الطبي بنجاح");
     });
-    builder.addCase(PutMedicalFacility.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PutMedicalFacility.rejected, handleAxiosError);
     builder.addCase(GetNationality.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل الجنسيات");
@@ -155,13 +120,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل الجنسيات بنجاح");
       state.nationalities = action.payload;
     });
-    builder.addCase(GetNationality.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetNationality.rejected, handleAxiosError);
     builder.addCase(GetCity.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل المدن");
@@ -173,13 +132,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل المدن بنجاح");
       state.cities = action.payload;
     });
-    builder.addCase(GetCity.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetCity.rejected, handleAxiosError);
     builder.addCase(GetCytologyNames.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل أسماء السيتولوجي");
@@ -191,13 +144,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل أسماء السيتولوجي بنجاح");
       state.sampleSource = action.payload;
     });
-    builder.addCase(GetCytologyNames.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetCytologyNames.rejected, handleAxiosError);
     builder.addCase(GetSubOrgansNames.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل أسماء الأعضاء الفرعية");
@@ -209,13 +156,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل أسماء الأعضاء الفرعية بنجاح");
       state.sampleSource = action.payload;
     });
-    builder.addCase(GetSubOrgansNames.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetSubOrgansNames.rejected, handleAxiosError);
     builder.addCase(GetTumor.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل الأورام");
@@ -227,13 +168,7 @@ const managementSlice = createSlice({
       toast.success("تم تحميل الأورام بنجاح");
       state.tumors = action.payload;
     });
-    builder.addCase(GetTumor.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetTumor.rejected, handleAxiosError);
   },
 });
 

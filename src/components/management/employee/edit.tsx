@@ -6,7 +6,6 @@ import { z } from "zod";
 import {
   Form,
   FormControl,
-  FormDescription, // did not use this component
   FormField,
   FormItem,
   FormLabel,
@@ -21,7 +20,7 @@ import {
   GetEmployee,
   PutEmployee as IPutEmployee,
 } from "next-auth";
-import nameSpliter from "@/hooks/name-spliter";
+import nameSpliter from "@/lib/utils/name-spliter";
 import { editFormSchema as formSchema } from "./schemas";
 import {
   Select,
@@ -62,8 +61,9 @@ const EditStaff = ({ employee, setOpened, token }: EditStaffProps) => {
       role: values.role as EmployeeRole,
     };
     console.log(putreq);
-    await dispatch(PutEmployee({ token, putreq }));
-    setOpened(false);
+    await dispatch(PutEmployee({ token, putreq })).then((res) => {
+      res.meta.requestStatus === "fulfilled" ? setOpened(false) : null;
+    });
   }
   return (
     <Form {...form}>

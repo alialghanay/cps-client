@@ -20,12 +20,12 @@ import { ArrowLeftIcon, PlusIcon, Printer, Trash } from "lucide-react";
 import formSchema from "./schema";
 import { PostFile } from "@/lib/features/file/action";
 import { PostFile as IPostFile, PostFileResponse, SampleType } from "file";
-import nameSpliter from "@/hooks/name-spliter";
+import nameSpliter from "@/lib/utils/name-spliter";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import Receipt from "./receipt";
 import { useRouter } from "next/navigation";
 import { closeDialog } from "@/lib/features/ui/slice";
-import generateQRCode from "@/hooks/generate-qr-code";
+import generateQRCode from "@/lib/utils/generate-qr-code";
 
 const AddFile = () => {
   const dispatch = useAppDispatch();

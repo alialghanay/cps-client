@@ -1,6 +1,5 @@
 "use client";
 
-import { ChartConfig } from "@/components/ui/chart";
 import PieChartUi from "@/components/ui/charts/pie";
 import LineChartUi from "@/components/ui/charts/line";
 import BarsChartUi from "@/components/ui/charts/bars";
@@ -20,8 +19,6 @@ const ChartsUi = () => {
   const { data } = useSession();
   const dispatch = useAppDispatch();
   const {
-    isLoading,
-    Error,
     filesCreatedOverTime,
     sampleTypeAnalysis,
     statusDistribution,

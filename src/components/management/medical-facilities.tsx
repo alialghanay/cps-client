@@ -81,13 +81,13 @@ const MedicalFacilitiesUi = () => {
       )}
       <DialogUi
         open={isDialogOpen}
-        onOpenChange={(isOpen) => dispatch(closeDialog())}
+        onOpenChange={() => dispatch(closeDialog())}
         title="اضافة مرفق طبي"
         description="يمكنك اضافة مرفق طبي جديد من هنا"
       >
         <AddMed
           token={data?.user.access}
-          setOpened={(isOpen) => dispatch(closeDialog())}
+          setOpened={() => dispatch(closeDialog())}
         />
       </DialogUi>
       {editData && (

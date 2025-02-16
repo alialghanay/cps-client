@@ -14,7 +14,7 @@ export const authOptions: AuthOptions = {
         },
         password: { label: "كلمة المرور", type: "password" },
       },
-      async authorize(credentials, req) {
+      async authorize(credentials) {
         try {
           const body = new URLSearchParams();
           body.append("username", credentials?.username || "");
@@ -30,7 +30,7 @@ export const authOptions: AuthOptions = {
           }
           return user;
         } catch (err: any) {
-          console.error(err);
+          throw Error(err?.response?.data?.detail || "حدث خطأ ما");
         }
       },
     }),

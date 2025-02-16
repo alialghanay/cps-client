@@ -19,16 +19,16 @@ declare module "state" {
   import { GetFile, PostFileResponse } from "file";
 
   /** Shared error formats from Django */
-  export type DjangoError = {
+  type DjangoError = {
     [field: string]: string[];
     nonFieldErrors?: string[];
   };
 
-  export type DjangoMessageResponse = {
+  type DjangoMessageResponse = {
     detail: string;
   };
 
-  export interface DjangoPaginated<T> {
+  interface DjangoPaginated<T> {
     count: number;
     next: string | null;
     previous: string | null;
@@ -36,13 +36,13 @@ declare module "state" {
   }
 
   /** Base interface for loading/error states */
-  export interface State {
+  interface State {
     isLoading: boolean;
     Error: string | null;
   }
 
   /** UserSlice State */
-  export interface UserState extends State {
+  interface UserState extends State {
     forgetPassword: ForgetPassword | null;
     doctors: DjangoPaginated<GetDoctor> | null;
     doctor: GetDoctor | null;

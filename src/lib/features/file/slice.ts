@@ -11,6 +11,7 @@ import {
   GetGeneratePdf,
 } from "./action";
 import { toast } from "sonner";
+import { handleAxiosError } from "@/lib/utils/handle-axios-error";
 
 const initialState: FileState = {
   isLoading: false,
@@ -53,13 +54,7 @@ const fileSlice = createSlice({
       toast.success("تم تحميل الملفات بنجاح");
       state.files = action.payload;
     });
-    builder.addCase(GetFiles.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetFiles.rejected, handleAxiosError);
     builder.addCase(GetFileById.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل الملف");
@@ -71,13 +66,7 @@ const fileSlice = createSlice({
       toast.success("تم تحميل الملف بنجاح");
       state.file = action.payload;
     });
-    builder.addCase(GetFileById.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetFileById.rejected, handleAxiosError);
     builder.addCase(PostFile.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري إنشاء الملف");
@@ -89,13 +78,7 @@ const fileSlice = createSlice({
       toast.success("تم إنشاء الملف بنجاح");
       state.postFileResponse = action.payload;
     });
-    builder.addCase(PostFile.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PostFile.rejected, handleAxiosError);
     builder.addCase(PutFile.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحديث الملف");
@@ -107,13 +90,7 @@ const fileSlice = createSlice({
       toast.success("تم تحديث الملف بنجاح");
       state.file = action.payload;
     });
-    builder.addCase(PutFile.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(PutFile.rejected, handleAxiosError);
     builder.addCase(AssignFile.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تعيين الملف");
@@ -124,13 +101,7 @@ const fileSlice = createSlice({
       toast.dismiss();
       toast.success("تم تعيين الملف بنجاح");
     });
-    builder.addCase(AssignFile.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(AssignFile.rejected, handleAxiosError);
     builder.addCase(ApproveFile.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري الموافقة على الملف");
@@ -143,13 +114,7 @@ const fileSlice = createSlice({
         ? toast.success("تم الموافقة على الملف بنجاح")
         : toast.success("تم رفض الموافقة على الملف بنجاح");
     });
-    builder.addCase(ApproveFile.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(ApproveFile.rejected, handleAxiosError);
     builder.addCase(GetReports.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل التقارير");
@@ -161,13 +126,7 @@ const fileSlice = createSlice({
       state.files = action.payload;
       toast.success("تم تحميل التقارير بنجاح");
     });
-    builder.addCase(GetReports.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetReports.rejected, handleAxiosError);
     builder.addCase(GetGeneratePdf.pending, (state) => {
       state.isLoading = true;
       toast.loading("جاري تحميل الملف");
@@ -182,13 +141,7 @@ const fileSlice = createSlice({
       state.reportResponse = pdfUrl;
       toast.success("تم تحميل الملف بنجاح");
     });
-    builder.addCase(GetGeneratePdf.rejected, (state, action) => {
-      const error = action.error.message || "حدث خطأ ما";
-      state.isLoading = false;
-      toast.dismiss();
-      toast.error(error);
-      state.Error = error;
-    });
+    builder.addCase(GetGeneratePdf.rejected, handleAxiosError);
   },
 });
 

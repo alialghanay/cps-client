@@ -17,7 +17,7 @@ import {
 } from "next-auth";
 
 import useAxios from "@/hooks/use-axios";
-import convertToFormData from "@/hooks/convert-to-form-data";
+import convertToFormData from "@/lib/utils/convert-to-form-data";
 import { DjangoPaginated } from "state";
 import { INames } from "ui";
 
@@ -59,7 +59,9 @@ export const ForgetPassword = createAsyncThunk(
           throw new Error("Invalid step");
       }
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -84,7 +86,9 @@ export const GetEmployees = createAsyncThunk(
       const { data } = await axios.get(`${route}?${params.toString()}`);
       return data as DjangoPaginated<IGetEmployee>;
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -105,8 +109,9 @@ export const PostEmployee = createAsyncThunk(
       console.log(response.data);
       return response.data as IGetEmployee;
     } catch (error: any) {
-      console.log(error);
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -130,8 +135,9 @@ export const PutEmployee = createAsyncThunk(
       console.log(response.data);
       return response.data as IGetEmployee;
     } catch (error: any) {
-      console.log(error);
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -143,7 +149,9 @@ export const DeleteEmployee = createAsyncThunk(
     try {
       await axios.delete(`/auth/api/employees/${id}/`);
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -168,7 +176,9 @@ export const GetDoctors = createAsyncThunk(
       const { data } = await axios.get(`${route}?${params.toString()}`);
       return data as DjangoPaginated<GetDoctor>;
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -187,7 +197,9 @@ export const PostDoctor = createAsyncThunk(
       const response = await axios.post("/auth/api/doctors/", postreq);
       return response.data as GetDoctor;
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -209,7 +221,9 @@ export const PutDoctor = createAsyncThunk(
       );
       return response.data as GetDoctor;
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -221,7 +235,9 @@ export const DeleteDoctor = createAsyncThunk(
     try {
       await axios.delete(`/auth/api/doctors/${id}/`);
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -239,8 +255,9 @@ export const ToggleUserActive = createAsyncThunk(
     try {
       await axios.post(`/auth/user/${toggle.id}/toggle-status/`, toggle);
     } catch (error: any) {
-      console.log(error);
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -253,7 +270,9 @@ export const GetDataEntryList = createAsyncThunk(
       const { data } = await axios.get("/auth/api/data-entry-names/");
       return data as INames[];
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -266,7 +285,9 @@ export const GetShoList = createAsyncThunk(
       const { data } = await axios.get("/auth/api/sho-names/");
       return data as INames[];
     } catch (error: any) {
-      throw error;
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );

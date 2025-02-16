@@ -5,7 +5,7 @@ import {
   SpeechRecognitionRequest,
   SpeechRecognitionResponse,
 } from "analysis";
-import convertToFormData from "@/hooks/convert-to-form-data";
+import convertToFormData from "@/lib/utils/convert-to-form-data";
 
 export const GetTumorDistribution = createAsyncThunk(
   "analysis/GetTumorDistribution",
@@ -14,8 +14,10 @@ export const GetTumorDistribution = createAsyncThunk(
     try {
       const { data } = await axios.get("/analysis/tumor-distribution");
       return data as ChartData[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -27,8 +29,10 @@ export const GetSampleTypeAnalysis = createAsyncThunk(
     try {
       const { data } = await axios.get("/analysis/sample-type-analysis");
       return data as ChartData[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -40,8 +44,10 @@ export const GetFilesCreatedOverTime = createAsyncThunk(
     try {
       const { data } = await axios.get("/analysis/files-created-over-time/");
       return data as ChartData[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -53,8 +59,10 @@ export const GetStatusDistribution = createAsyncThunk(
     try {
       const { data } = await axios.get("/analysis/status-distribution");
       return data as ChartData[];
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
@@ -76,8 +84,10 @@ export const PostSpeechRecognition = createAsyncThunk(
         formData
       );
       return data as SpeechRecognitionResponse;
-    } catch (error) {
-      throw error;
+    } catch (error: any) {
+      if (error.response)
+        throw new Error(Object.values(error.response.data).join(", "));
+      else throw error;
     }
   }
 );
